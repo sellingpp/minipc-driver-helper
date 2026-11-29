@@ -1,0 +1,416 @@
+{
+ "Schema": 1,
+ "Note": "'인터넷 연결용 드라이버 모음' (USB에 드라이버 담기): network chips common in mini PCs and laptops (wired LAN, Wi-Fi), USB LAN/Wi-Fi adapters and the iPhone USB tethering drivers. For each chip and Windows 10/11 the program takes the newest DB package whose INF names the chip, plus the package that fits any board (chip ID alone) or, failing that, the packages adding the most maker boards (src/UsbPacks.cs PackagesForChips). Only chips the bundled DB covers are listed.",
+ "Devices": [
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8125",
+   "Class": "Net",
+   "Label": "Realtek 2.5G LAN (RTL8125)"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8126",
+   "Class": "Net",
+   "Label": "Realtek 5G LAN (RTL8126)"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8127",
+   "Class": "Net",
+   "Label": "Realtek 10G LAN (RTL8127)"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8168",
+   "Class": "Net",
+   "Label": "Realtek 1G LAN (RTL8111/8168)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_125C",
+   "Class": "Net",
+   "Label": "Intel I226-V 2.5G LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_15F3",
+   "Class": "Net",
+   "Label": "Intel I225-V 2.5G LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_15FA",
+   "Class": "Net",
+   "Label": "Intel I219-V LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_1539",
+   "Class": "Net",
+   "Label": "Intel I211 LAN"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_B852",
+   "Class": "Net",
+   "Label": "Realtek RTL8852BE Wi-Fi 6"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_C852",
+   "Class": "Net",
+   "Label": "Realtek RTL8852CE Wi-Fi 6E"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8852",
+   "Class": "Net",
+   "Label": "Realtek RTL8852AE Wi-Fi 6"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_B851",
+   "Class": "Net",
+   "Label": "Realtek RTL8851BE Wi-Fi 6"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_C822",
+   "Class": "Net",
+   "Label": "Realtek RTL8822CE Wi-Fi 5"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_C821",
+   "Class": "Net",
+   "Label": "Realtek RTL8821CE Wi-Fi 5"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_B822",
+   "Class": "Net",
+   "Label": "Realtek RTL8822BE Wi-Fi 5"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8922",
+   "Class": "Net",
+   "Label": "Realtek RTL8922AE Wi-Fi 7"
+  },
+  {
+   "Core": "PCI\\VEN_14C3&DEV_0616",
+   "Class": "Net",
+   "Label": "MediaTek MT7922 Wi-Fi 6E"
+  },
+  {
+   "Core": "PCI\\VEN_14C3&DEV_7961",
+   "Class": "Net",
+   "Label": "MediaTek MT7921 Wi-Fi 6"
+  },
+  {
+   "Core": "PCI\\VEN_14C3&DEV_0608",
+   "Class": "Net",
+   "Label": "MediaTek MT7921K Wi-Fi 6E"
+  },
+  {
+   "Core": "PCI\\VEN_14C3&DEV_7925",
+   "Class": "Net",
+   "Label": "MediaTek MT7925 Wi-Fi 7"
+  },
+  {
+   "Core": "PCI\\VEN_14C3&DEV_0717",
+   "Class": "Net",
+   "Label": "MediaTek MT7925 Wi-Fi 7"
+  },
+  {
+   "Core": "PCI\\VEN_14C3&DEV_7902",
+   "Class": "Net",
+   "Label": "MediaTek MT7902 Wi-Fi 6E"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_2723",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 AX200"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_2725",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6E AX210"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_272B",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 7 BE200"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_54F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 (N100/N200 CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_A0F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 AX201 (CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_7AF0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6E AX211 (CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_A840",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 7 BE201 (CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_17CB&DEV_1103",
+   "Class": "Net",
+   "Label": "Qualcomm WCN685x Wi-Fi 6E"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_8153",
+   "Class": "Net",
+   "Label": "Realtek USB 1G LAN adapter (RTL8153)"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_8156",
+   "Class": "Net",
+   "Label": "Realtek USB 2.5G LAN adapter (RTL8156)"
+  },
+  {
+   "Core": "USB\\VID_0B95&PID_1790",
+   "Class": "Net",
+   "Label": "ASIX USB 1G LAN adapter (AX88179)"
+  },
+  {
+   "Core": "USB\\VID_05AC&PID_12A8",
+   "Class": "USBDevice",
+   "Label": "iPhone USB (Apple Mobile Device)"
+  },
+  {
+   "Core": "USB\\VID_05AC&PID_12A8&MI_02",
+   "Class": "Net",
+   "Label": "iPhone USB tethering (Apple Mobile Device Ethernet)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_125B",
+   "Class": "Net",
+   "Label": "Intel I226-LM 2.5G LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_15F2",
+   "Class": "Net",
+   "Label": "Intel I225-LM 2.5G LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_1533",
+   "Class": "Net",
+   "Label": "Intel I210 LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_15BC",
+   "Class": "Net",
+   "Label": "Intel I219-V LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_15BE",
+   "Class": "Net",
+   "Label": "Intel I219-V LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_0D4F",
+   "Class": "Net",
+   "Label": "Intel I219-V LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_1A1D",
+   "Class": "Net",
+   "Label": "Intel I219-V LAN"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_550B",
+   "Class": "Net",
+   "Label": "Intel I219-V LAN"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8161",
+   "Class": "Net",
+   "Label": "Realtek 1G LAN (RTL8111)"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_8136",
+   "Class": "Net",
+   "Label": "Realtek 100M LAN (RTL8101/8106)"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_3000",
+   "Class": "Net",
+   "Label": "Killer E3000 2.5G LAN (Realtek)"
+  },
+  {
+   "Core": "PCI\\VEN_1F0A&DEV_6801",
+   "Class": "Net",
+   "Label": "Motorcomm YT6801 1G LAN"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_D723",
+   "Class": "Net",
+   "Label": "Realtek RTL8723DE Wi-Fi 4"
+  },
+  {
+   "Core": "PCI\\VEN_10EC&DEV_B723",
+   "Class": "Net",
+   "Label": "Realtek RTL8723BE Wi-Fi 4"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_31DC",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 9560/9461 (Gemini Lake CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_4DF0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi (Jasper Lake CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_02F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 AX201 (Comet Lake CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_06F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 AX201 (Comet Lake-H CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_34F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 AX201 (Ice Lake CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_43F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 AX201 (Tiger Lake-H CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_51F0",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6 (Alder Lake-P CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_51F1",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6E AX211 (Alder Lake-P CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_7E40",
+   "Class": "Net",
+   "Label": "Intel Wi-Fi 6E AX211 (Meteor Lake CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_9DF0",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 9560 (Cannon Lake CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_A370",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 9560 (CNVi)"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_2526",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 9260"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_24FD",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 8265"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_24FB",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 3168"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_3165",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 3165"
+  },
+  {
+   "Core": "PCI\\VEN_8086&DEV_095A",
+   "Class": "Net",
+   "Label": "Intel Wireless-AC 7265"
+  },
+  {
+   "Core": "PCI\\VEN_168C&DEV_0042",
+   "Class": "Net",
+   "Label": "Qualcomm Atheros QCA9377 Wi-Fi 5"
+  },
+  {
+   "Core": "PCI\\VEN_168C&DEV_003E",
+   "Class": "Net",
+   "Label": "Qualcomm Atheros QCA6174 Wi-Fi 5"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_B812",
+   "Class": "Net",
+   "Label": "Realtek RTL8812BU USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_C811",
+   "Class": "Net",
+   "Label": "Realtek RTL8811CU USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_C820",
+   "Class": "Net",
+   "Label": "Realtek RTL8821CU USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_8812",
+   "Class": "Net",
+   "Label": "Realtek RTL8812AU USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_0811",
+   "Class": "Net",
+   "Label": "Realtek RTL8811AU USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_F179",
+   "Class": "Net",
+   "Label": "Realtek RTL8188FTV USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_8179",
+   "Class": "Net",
+   "Label": "Realtek RTL8188EUS USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_818B",
+   "Class": "Net",
+   "Label": "Realtek RTL8192EU USB Wi-Fi"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_B832",
+   "Class": "Net",
+   "Label": "Realtek RTL8832BU USB Wi-Fi 6"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_B851",
+   "Class": "Net",
+   "Label": "Realtek RTL8851BU USB Wi-Fi 6"
+  },
+  {
+   "Core": "USB\\VID_2357&PID_012D",
+   "Class": "Net",
+   "Label": "TP-Link Archer T3U (USB Wi-Fi)"
+  },
+  {
+   "Core": "USB\\VID_2357&PID_0120",
+   "Class": "Net",
+   "Label": "TP-Link Archer T2U Plus (USB Wi-Fi)"
+  },
+  {
+   "Core": "USB\\VID_2357&PID_011E",
+   "Class": "Net",
+   "Label": "TP-Link Archer T2U (USB Wi-Fi)"
+  },
+  {
+   "Core": "USB\\VID_0BDA&PID_8152",
+   "Class": "Net",
+   "Label": "Realtek USB 100M LAN adapter (RTL8152)"
+  },
+  {
+   "Core": "USB\\VID_0B95&PID_772B",
+   "Class": "Net",
+   "Label": "ASIX USB LAN adapter (AX88772B)"
+  }
+ ]
+}

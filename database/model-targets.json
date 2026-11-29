@@ -1,0 +1,2449 @@
+{
+ "Schema": 1,
+ "CreatedUtc": "2026-10-13T04:46:07.827074+00:00",
+ "Note": "Answer key: devices that need a third-party driver per model, from user device exports (fresh-install = missing devices, installed = working oem*.inf drivers and their versions). Used by the DB builder and coverage report.",
+ "Models": [
+  {
+   "Model": "GMKtec M8",
+   "Source": "fresh export 2026-10-10",
+   "Devices": [
+    {
+     "Core": "ACPI\\AMDI0030",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0030",
+      "ACPI\\VEN_AMDI&DEV_0030"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.136",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.134",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "ACPI\\AMDI0052",
+     "Class": "",
+     "HardwareIds": [
+      "ACPI\\AMDI0052",
+      "ACPI\\VEN_AMDI&DEV_0052"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc.",
+       "Version": "8.0.0.61",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "ACPI\\AMDI0100",
+     "Class": "",
+     "HardwareIds": [
+      "ACPI\\AMDI0100",
+      "ACPI\\VEN_AMDI&DEV_0100"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1008"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&REV_1008"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.41",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.30",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_1F660103",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_1F660103&REV_1002"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&REV_1002"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9626.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_1681",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_1681&CC_0300",
+      "PCI\\VEN_1002&DEV_1681&CC_030000",
+      "PCI\\VEN_1002&DEV_1681&SUBSYS_00311F66",
+      "PCI\\VEN_1002&DEV_1681&SUBSYS_00311F66&REV_13"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_1681",
+      "PCI\\VEN_1002&DEV_1681&REV_13"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_1649",
+     "Class": "",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_1649&CC_1080",
+      "PCI\\VEN_1022&DEV_1649&CC_108000",
+      "PCI\\VEN_1022&DEV_1649&SUBSYS_16491022",
+      "PCI\\VEN_1022&DEV_1649&SUBSYS_16491022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_1649",
+      "PCI\\VEN_1022&DEV_1649&REV_00"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_790B",
+     "Class": "",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_790B&CC_0C05",
+      "PCI\\VEN_1022&DEV_790B&CC_0C0500",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022&REV_71"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_790B",
+      "PCI\\VEN_1022&DEV_790B&REV_71"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.0.0.26",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "5.12.0.44",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8125",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8125&CC_0200",
+      "PCI\\VEN_10EC&DEV_8125&CC_020000",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC&REV_05"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8125",
+      "PCI\\VEN_10EC&DEV_8125&REV_05"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "GMKtec M3S",
+       "Provider": "Realtek",
+       "Version": "1125.30.50.508",
+       "Class": "Net"
+      },
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek",
+       "Version": "1125.18.312.2024",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_14C3&DEV_0616",
+     "Class": "",
+     "HardwareIds": [
+      "PCI\\VEN_14C3&DEV_0616&CC_0280",
+      "PCI\\VEN_14C3&DEV_0616&CC_028000",
+      "PCI\\VEN_14C3&DEV_0616&SUBSYS_061614C3",
+      "PCI\\VEN_14C3&DEV_0616&SUBSYS_061614C3&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_14C3&DEV_0616",
+      "PCI\\VEN_14C3&DEV_0616&REV_00"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "GMKtec K12",
+       "Provider": "MediaTek, Inc.ti",
+       "Version": "26.40.2.587",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "USB\\VID_0E8D&PID_0616",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0E8D&PID_0616&MI_00",
+      "USB\\VID_0E8D&PID_0616&REV_0100&MI_00"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    }
+   ]
+  },
+  {
+   "Model": "GMKtec K12",
+   "Source": "fresh export 2026-10-12",
+   "Devices": [
+    {
+     "Core": "ACPI\\AMDI0009",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0009",
+      "ACPI\\VEN_AMDI&DEV_0009"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc.",
+       "Version": "1.0.47.1",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "ACPI\\AMDI0030",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0030",
+      "ACPI\\VEN_AMDI&DEV_0030"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.136",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.134",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "ACPI\\AMDI0052",
+     "Class": "",
+     "HardwareIds": [
+      "ACPI\\AMDI0052",
+      "ACPI\\VEN_AMDI&DEV_0052"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc.",
+       "Version": "8.0.0.61",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1008"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&REV_1008"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.41",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.30",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_1FA8&DEV_6186",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_1FA8&DEV_6186&SUBSYS_14F10251",
+      "HDAUDIO\\FUNC_01&VEN_1FA8&DEV_6186&SUBSYS_14F10251&REV_1001"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_1FA8&DEV_6186",
+      "HDAUDIO\\FUNC_01&VEN_1FA8&DEV_6186&REV_1001"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_1900",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_1900&CC_0300",
+      "PCI\\VEN_1002&DEV_1900&CC_030000",
+      "PCI\\VEN_1002&DEV_1900&SUBSYS_19001002",
+      "PCI\\VEN_1002&DEV_1900&SUBSYS_19001002&REV_BA"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_1900",
+      "PCI\\VEN_1002&DEV_1900&REV_BA"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_14EC",
+     "Class": "",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_14EC&CC_1300",
+      "PCI\\VEN_1022&DEV_14EC&CC_130000",
+      "PCI\\VEN_1022&DEV_14EC&SUBSYS_14EC1022",
+      "PCI\\VEN_1022&DEV_14EC&SUBSYS_14EC1022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_14EC",
+      "PCI\\VEN_1022&DEV_14EC&REV_00"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.0.0.26",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.0.0.26",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15C7",
+     "Class": "",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15C7&CC_1080",
+      "PCI\\VEN_1022&DEV_15C7&CC_108000",
+      "PCI\\VEN_1022&DEV_15C7&SUBSYS_15C71022",
+      "PCI\\VEN_1022&DEV_15C7&SUBSYS_15C71022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15C7",
+      "PCI\\VEN_1022&DEV_15C7&REV_00"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices Inc.",
+       "Version": "5.43.0.0",
+       "Class": "SecurityDevices"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_790B",
+     "Class": "",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_790B&CC_0C05",
+      "PCI\\VEN_1022&DEV_790B&CC_0C0500",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022&REV_71"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_790B",
+      "PCI\\VEN_1022&DEV_790B&REV_71"
+     ],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.0.0.26",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "5.12.0.44",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8125",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8125&CC_0200",
+      "PCI\\VEN_10EC&DEV_8125&CC_020000",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_812510EC",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_812510EC&REV_05"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8125",
+      "PCI\\VEN_10EC&DEV_8125&REV_05"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "GMKtec M3S",
+       "Provider": "Realtek",
+       "Version": "1125.30.50.508",
+       "Class": "Net"
+      },
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek",
+       "Version": "1125.18.312.2024",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_14C3&DEV_0616",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_14C3&DEV_0616&CC_0280",
+      "PCI\\VEN_14C3&DEV_0616&CC_028000",
+      "PCI\\VEN_14C3&DEV_0616&SUBSYS_061614C3",
+      "PCI\\VEN_14C3&DEV_0616&SUBSYS_061614C3&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_14C3&DEV_0616",
+      "PCI\\VEN_14C3&DEV_0616&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "MediaTek, Inc.ti",
+      "Version": "26.40.2.587",
+      "Windows": "10.0.26300"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "USB\\VID_0E8D&PID_0616",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0E8D&PID_0616&MI_00",
+      "USB\\VID_0E8D&PID_0616&REV_0100&MI_00"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "needs-driver",
+     "KnownGood": null,
+     "OtherModels": []
+    }
+   ]
+  },
+  {
+   "Model": "GMKtec G3 Ultra",
+   "Source": "installed export 2026-10-12",
+   "Devices": [
+    {
+     "Core": "ACPI\\INT34C5",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\INT34C5",
+      "ACPI\\VEN_INT&DEV_34C5"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2129.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\INTC1051",
+     "Class": "HIDClass",
+     "HardwareIds": [
+      "ACPI\\INTC1051",
+      "ACPI\\VEN_INTC&DEV_1051"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel(R) Corporation",
+      "Version": "2.2.1.386",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC12E8",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC12E8&REV_1002"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&REV_1002"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6.0.9626.1",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8168",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8168&CC_0200",
+      "PCI\\VEN_10EC&DEV_8168&CC_020000",
+      "PCI\\VEN_10EC&DEV_8168&SUBSYS_012310EC",
+      "PCI\\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_1B"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8168",
+      "PCI\\VEN_10EC&DEV_8168&REV_1B"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek",
+      "Version": "10.79.50.1003",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek",
+       "Version": "1168.27.50.920",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_B851",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_B851&CC_0280",
+      "PCI\\VEN_10EC&DEV_B851&CC_028000",
+      "PCI\\VEN_10EC&DEV_B851&SUBSYS_B85110EC",
+      "PCI\\VEN_10EC&DEV_B851&SUBSYS_B85110EC&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_B851",
+      "PCI\\VEN_10EC&DEV_B851&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6101.19.123.0",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec M3S",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6101.19.136.0",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_9A04",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_9A04",
+      "PCI\\VEN_8086&DEV_9A04&CC_0600",
+      "PCI\\VEN_8086&DEV_9A04&CC_060000",
+      "PCI\\VEN_8086&DEV_9A04&REV_01",
+      "PCI\\VEN_8086&DEV_9A04&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_9A04&SUBSYS_00000000&REV_01"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.43.4",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_9A11",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_9A11",
+      "PCI\\VEN_8086&DEV_9A11&CC_0880",
+      "PCI\\VEN_8086&DEV_9A11&CC_088000",
+      "PCI\\VEN_8086&DEV_9A11&REV_01",
+      "PCI\\VEN_8086&DEV_9A11&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_9A11&SUBSYS_00000000&REV_01"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.43.4",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_9A78",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_9A78&CC_0300",
+      "PCI\\VEN_8086&DEV_9A78&CC_030000",
+      "PCI\\VEN_8086&DEV_9A78&SUBSYS_02F30301",
+      "PCI\\VEN_8086&DEV_9A78&SUBSYS_02F30301&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_9A78",
+      "PCI\\VEN_8086&DEV_9A78&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "32.0.101.7084",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A082",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A082",
+      "PCI\\VEN_8086&DEV_A082&CC_0601",
+      "PCI\\VEN_8086&DEV_A082&CC_060100",
+      "PCI\\VEN_8086&DEV_A082&REV_20",
+      "PCI\\VEN_8086&DEV_A082&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A082&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.24.6",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0A3",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0A3",
+      "PCI\\VEN_8086&DEV_A0A3&CC_0C05",
+      "PCI\\VEN_8086&DEV_A0A3&CC_0C0500",
+      "PCI\\VEN_8086&DEV_A0A3&REV_20",
+      "PCI\\VEN_8086&DEV_A0A3&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0A3&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.24.6",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0A4",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0A4",
+      "PCI\\VEN_8086&DEV_A0A4&CC_0C80",
+      "PCI\\VEN_8086&DEV_A0A4&CC_0C8000",
+      "PCI\\VEN_8086&DEV_A0A4&REV_20",
+      "PCI\\VEN_8086&DEV_A0A4&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0A4&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.24.6",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0A8",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0A8",
+      "PCI\\VEN_8086&DEV_A0A8&CC_0780",
+      "PCI\\VEN_8086&DEV_A0A8&CC_078000",
+      "PCI\\VEN_8086&DEV_A0A8&REV_20",
+      "PCI\\VEN_8086&DEV_A0A8&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0A8&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2129.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0AB",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0AB",
+      "PCI\\VEN_8086&DEV_A0AB&CC_0C80",
+      "PCI\\VEN_8086&DEV_A0AB&CC_0C8000",
+      "PCI\\VEN_8086&DEV_A0AB&REV_20",
+      "PCI\\VEN_8086&DEV_A0AB&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0AB&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2129.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0B0",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0B0",
+      "PCI\\VEN_8086&DEV_A0B0&CC_0604",
+      "PCI\\VEN_8086&DEV_A0B0&CC_060400",
+      "PCI\\VEN_8086&DEV_A0B0&REV_20",
+      "PCI\\VEN_8086&DEV_A0B0&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0B0&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.24.6",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0B1",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0B1",
+      "PCI\\VEN_8086&DEV_A0B1&CC_0604",
+      "PCI\\VEN_8086&DEV_A0B1&CC_060400",
+      "PCI\\VEN_8086&DEV_A0B1&REV_20",
+      "PCI\\VEN_8086&DEV_A0B1&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0B1&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.24.6",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0E0",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0E0",
+      "PCI\\VEN_8086&DEV_A0E0&CC_0780",
+      "PCI\\VEN_8086&DEV_A0E0&CC_078000",
+      "PCI\\VEN_8086&DEV_A0E0&REV_20",
+      "PCI\\VEN_8086&DEV_A0E0&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0E0&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel",
+      "Version": "2120.100.0.1085",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0E8",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0E8",
+      "PCI\\VEN_8086&DEV_A0E8&CC_0C80",
+      "PCI\\VEN_8086&DEV_A0E8&CC_0C8000",
+      "PCI\\VEN_8086&DEV_A0E8&REV_20",
+      "PCI\\VEN_8086&DEV_A0E8&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0E8&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2129.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0EA",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0EA",
+      "PCI\\VEN_8086&DEV_A0EA&CC_0C80",
+      "PCI\\VEN_8086&DEV_A0EA&CC_0C8000",
+      "PCI\\VEN_8086&DEV_A0EA&REV_20",
+      "PCI\\VEN_8086&DEV_A0EA&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0EA&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2129.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_A0EB",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_A0EB",
+      "PCI\\VEN_8086&DEV_A0EB&CC_0C80",
+      "PCI\\VEN_8086&DEV_A0EB&CC_0C8000",
+      "PCI\\VEN_8086&DEV_A0EB&REV_20",
+      "PCI\\VEN_8086&DEV_A0EB&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_A0EB&SUBSYS_00000000&REV_20"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2129.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "USB\\VID_0BDA&PID_B850",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0BDA&PID_B850",
+      "USB\\VID_0BDA&PID_B850&REV_0000"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "18.4021.2412.2701",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec M3S",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "18.4036.2601.1300",
+       "Class": "Bluetooth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Model": "GMKtec M3S",
+   "Source": "installed export 2026-10-10",
+   "Devices": [
+    {
+     "Core": "ACPI\\INTC10EC",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\INTC10EC",
+      "ACPI\\VEN_INTC&DEV_10EC"
+     ],
+     "CompatibleIds": [
+      "ACPI\\INTC105F"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\INTC10F1",
+     "Class": "HIDClass",
+     "HardwareIds": [
+      "ACPI\\INTC10F1",
+      "ACPI\\VEN_INTC&DEV_10F1"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel(R) Corporation",
+      "Version": "2.2.2.18",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\INTC10FC",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\INTC10FC",
+      "ACPI\\VEN_INTC&DEV_10FC"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel",
+      "Version": "2.3.20303.5058",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\INTC10FD",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\INTC10FD",
+      "ACPI\\VEN_INTC&DEV_10FD"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel",
+      "Version": "2.3.20303.5058",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\INTC10FE",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\INTC10FE",
+      "ACPI\\VEN_INTC&DEV_10FE"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel",
+      "Version": "2.3.20303.5058",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8125",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8125&CC_0200",
+      "PCI\\VEN_10EC&DEV_8125&CC_020000",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC&REV_05"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8125",
+      "PCI\\VEN_10EC&DEV_8125&REV_05"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek",
+      "Version": "1125.30.50.508",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek",
+       "Version": "1125.18.312.2024",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_B851",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_B851&CC_0280",
+      "PCI\\VEN_10EC&DEV_B851&CC_028000",
+      "PCI\\VEN_10EC&DEV_B851&SUBSYS_B85110EC",
+      "PCI\\VEN_10EC&DEV_B851&SUBSYS_B85110EC&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_B851",
+      "PCI\\VEN_10EC&DEV_B851&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6101.19.136.0",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6101.19.123.0",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D22",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D22&CC_0C05",
+      "PCI\\VEN_8086&DEV_4D22&CC_0C0500",
+      "PCI\\VEN_8086&DEV_4D22&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D22&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D22",
+      "PCI\\VEN_8086&DEV_4D22&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.59.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D23",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D23&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D23&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D23&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D23&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D23",
+      "PCI\\VEN_8086&DEV_4D23&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "INTEL",
+      "Version": "10.1.59.8",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D28",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D28",
+      "PCI\\VEN_8086&DEV_4D28&CC_0401",
+      "PCI\\VEN_8086&DEV_4D28&CC_040100",
+      "PCI\\VEN_8086&DEV_4D28&REV_01",
+      "PCI\\VEN_8086&DEV_4D28&SUBSYS_00000000",
+      "PCI\\VEN_8086&DEV_4D28&SUBSYS_00000000&REV_01"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel(R) Corporation",
+      "Version": "20.43.12573.6",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D50",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D50&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D50&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D50&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D50&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D50",
+      "PCI\\VEN_8086&DEV_4D50&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D51",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D51&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D51&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D51&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D51&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D51",
+      "PCI\\VEN_8086&DEV_4D51&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D5D",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D5D&CC_0780",
+      "PCI\\VEN_8086&DEV_4D5D&CC_078000",
+      "PCI\\VEN_8086&DEV_4D5D&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D5D&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D5D",
+      "PCI\\VEN_8086&DEV_4D5D&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "2543.9.0.0",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D70",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D70&CC_0780",
+      "PCI\\VEN_8086&DEV_4D70&CC_078000",
+      "PCI\\VEN_8086&DEV_4D70&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D70&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D70",
+      "PCI\\VEN_8086&DEV_4D70&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel",
+      "Version": "2603.9.4.0",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D78",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D78&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D78&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D78&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D78&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D78",
+      "PCI\\VEN_8086&DEV_4D78&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D79",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D79&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D79&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D79&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D79&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D79",
+      "PCI\\VEN_8086&DEV_4D79&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D7A",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D7A&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D7A&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D7A&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D7A&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D7A",
+      "PCI\\VEN_8086&DEV_4D7A&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_4D7B",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_4D7B&CC_0C80",
+      "PCI\\VEN_8086&DEV_4D7B&CC_0C8000",
+      "PCI\\VEN_8086&DEV_4D7B&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_4D7B&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_4D7B",
+      "PCI\\VEN_8086&DEV_4D7B&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "30.100.2534.35",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_FD1D",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_FD1D&CC_1180",
+      "PCI\\VEN_8086&DEV_FD1D&CC_118000",
+      "PCI\\VEN_8086&DEV_FD1D&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_FD1D&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_FD1D",
+      "PCI\\VEN_8086&DEV_FD1D&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel",
+      "Version": "2.3.20303.5058",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_FD3E",
+     "Class": "ComputeAccelerator",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_FD3E&CC_1200",
+      "PCI\\VEN_8086&DEV_FD3E&CC_120000",
+      "PCI\\VEN_8086&DEV_FD3E&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_FD3E&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_FD3E",
+      "PCI\\VEN_8086&DEV_FD3E&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "32.0.100.4561",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_FD7D",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_FD7D&CC_1180",
+      "PCI\\VEN_8086&DEV_FD7D&CC_118000",
+      "PCI\\VEN_8086&DEV_FD7D&SUBSYS_72708086",
+      "PCI\\VEN_8086&DEV_FD7D&SUBSYS_72708086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_FD7D",
+      "PCI\\VEN_8086&DEV_FD7D&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel(R) Platform Monitoring Technology (PMT) Device",
+      "Version": "11.3.10.2",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_8086&DEV_FD81",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_8086&DEV_FD81&CC_0300",
+      "PCI\\VEN_8086&DEV_FD81&CC_030000",
+      "PCI\\VEN_8086&DEV_FD81&SUBSYS_22128086",
+      "PCI\\VEN_8086&DEV_FD81&SUBSYS_22128086&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_8086&DEV_FD81",
+      "PCI\\VEN_8086&DEV_FD81&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Intel Corporation",
+      "Version": "32.0.101.8572",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "USB\\VID_0BDA&PID_B850",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0BDA&PID_B850",
+      "USB\\VID_0BDA&PID_B850&REV_0000"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "18.4036.2601.1300",
+      "Windows": "10.0.26200"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "18.4021.2412.2701",
+       "Class": "Bluetooth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Model": "firebat F1 (7640HS)",
+   "Source": "installed export 2026-10-12",
+   "Devices": [
+    {
+     "Core": "ACPI\\AMDI0009",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0009",
+      "ACPI\\VEN_AMDI&DEV_0009"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "1.0.47.1",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\AMDI0030",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0030",
+      "ACPI\\VEN_AMDI&DEV_0030"
+     ],
+     "CompatibleIds": [
+      "ACPI\\AMDI0030"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc",
+      "Version": "2.2.0.136",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.134",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "ACPI\\AMDI0052",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0052",
+      "ACPI\\VEN_AMDI&DEV_0052"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "8.0.0.61",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1008"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&REV_1008"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices",
+      "Version": "10.0.1.41",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.30",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC129E",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC129E&REV_1002"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&REV_1002"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6.0.9590.1",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9626.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_15BF",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_15BF&CC_0300",
+      "PCI\\VEN_1002&DEV_15BF&CC_030000",
+      "PCI\\VEN_1002&DEV_15BF&SUBSYS_01241002",
+      "PCI\\VEN_1002&DEV_15BF&SUBSYS_01241002&REV_C8"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_15BF",
+      "PCI\\VEN_1002&DEV_15BF&REV_C8"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "32.0.22029.9039",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_14EC",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_14EC&CC_1300",
+      "PCI\\VEN_1022&DEV_14EC&CC_130000",
+      "PCI\\VEN_1022&DEV_14EC&SUBSYS_14EC1022",
+      "PCI\\VEN_1022&DEV_14EC&SUBSYS_14EC1022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_14EC",
+      "PCI\\VEN_1022&DEV_14EC&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc",
+      "Version": "2.0.0.26",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_1502",
+     "Class": "ComputeAccelerator",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_1502&CC_1180",
+      "PCI\\VEN_1022&DEV_1502&CC_118000",
+      "PCI\\VEN_1022&DEV_1502&SUBSYS_15021022",
+      "PCI\\VEN_1022&DEV_1502&SUBSYS_15021022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_1502",
+      "PCI\\VEN_1022&DEV_1502&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "AMD",
+      "Version": "32.0.203.329",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15C7",
+     "Class": "SecurityDevices",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15C7&CC_1080",
+      "PCI\\VEN_1022&DEV_15C7&CC_108000",
+      "PCI\\VEN_1022&DEV_15C7&SUBSYS_15C71022",
+      "PCI\\VEN_1022&DEV_15C7&SUBSYS_15C71022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15C7",
+      "PCI\\VEN_1022&DEV_15C7&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices Inc.",
+      "Version": "5.43.0.0",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15E2",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15E2&CC_0480",
+      "PCI\\VEN_1022&DEV_15E2&CC_048000",
+      "PCI\\VEN_1022&DEV_15E2&SUBSYS_15E21022",
+      "PCI\\VEN_1022&DEV_15E2&SUBSYS_15E21022&REV_63"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15E2",
+      "PCI\\VEN_1022&DEV_15E2&REV_63"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "AMD",
+      "Version": "6.0.3.119",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "AMD",
+       "Version": "6.0.1.83",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_164A",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_164A&CC_1180",
+      "PCI\\VEN_1022&DEV_164A&CC_118000",
+      "PCI\\VEN_1022&DEV_164A&SUBSYS_164A1022",
+      "PCI\\VEN_1022&DEV_164A&SUBSYS_164A1022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_164A",
+      "PCI\\VEN_1022&DEV_164A&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "1.1.0.37",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_790B",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_790B&CC_0C05",
+      "PCI\\VEN_1022&DEV_790B&CC_0C0500",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022&REV_71"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_790B",
+      "PCI\\VEN_1022&DEV_790B&REV_71"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc",
+      "Version": "2.0.0.26",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "5.12.0.44",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8125",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8125&CC_0200",
+      "PCI\\VEN_10EC&DEV_8125&CC_020000",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC",
+      "PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC&REV_05"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8125",
+      "PCI\\VEN_10EC&DEV_8125&REV_05"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek",
+      "Version": "1125.18.312.2024",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec M3S",
+       "Provider": "Realtek",
+       "Version": "1125.30.50.508",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_B852",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_B852&CC_0280",
+      "PCI\\VEN_10EC&DEV_B852&CC_028000",
+      "PCI\\VEN_10EC&DEV_B852&SUBSYS_B85210EC",
+      "PCI\\VEN_10EC&DEV_B852&SUBSYS_B85210EC&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_B852",
+      "PCI\\VEN_10EC&DEV_B852&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6001.15.163.0",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6001.15.161.1",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "USB\\VID_0BDA&PID_B85B",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0BDA&PID_B85B",
+      "USB\\VID_0BDA&PID_B85B&REV_0000"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "18.4038.2509.1901",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "1.1067.2401.502",
+       "Class": "Bluetooth"
+      }
+     ]
+    },
+    {
+     "Core": "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2&REV_63",
+      "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": []
+    }
+   ]
+  },
+  {
+   "Model": "firebat R3 (7430U)",
+   "Source": "installed export 2026-10-13",
+   "Devices": [
+    {
+     "Core": "ACPI\\AMDI0010",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0010",
+      "ACPI\\VEN_AMDI&DEV_0010"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "1.2.0.126",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACPI\\AMDI0030",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0030",
+      "ACPI\\VEN_AMDI&DEV_0030"
+     ],
+     "CompatibleIds": [
+      "ACPI\\AMDI0030"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc",
+      "Version": "2.2.0.134",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.136",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1007"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&REV_1007"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices",
+      "Version": "10.0.1.30",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.41",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC129E",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC129E&REV_1002"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&REV_1002"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6.0.9590.1",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9626.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_15E7",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_15E7&CC_0300",
+      "PCI\\VEN_1002&DEV_15E7&CC_030000",
+      "PCI\\VEN_1002&DEV_15E7&SUBSYS_00311F66",
+      "PCI\\VEN_1002&DEV_15E7&SUBSYS_00311F66&REV_C2"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_15E7",
+      "PCI\\VEN_1002&DEV_15E7&REV_C2"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "31.0.21924.61",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_1637",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_1637&CC_0403",
+      "PCI\\VEN_1002&DEV_1637&CC_040300",
+      "PCI\\VEN_1002&DEV_1637&SUBSYS_16371002",
+      "PCI\\VEN_1002&DEV_1637&SUBSYS_16371002&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_1637",
+      "PCI\\VEN_1002&DEV_1637&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "AMD",
+      "Version": "25.30.0.1",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15DF",
+     "Class": "SecurityDevices",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15DF&CC_1080",
+      "PCI\\VEN_1022&DEV_15DF&CC_108000",
+      "PCI\\VEN_1022&DEV_15DF&SUBSYS_15DF1022",
+      "PCI\\VEN_1022&DEV_15DF&SUBSYS_15DF1022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15DF",
+      "PCI\\VEN_1022&DEV_15DF&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices Inc.",
+      "Version": "5.42.0.0",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15E2",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15E2&CC_0480",
+      "PCI\\VEN_1022&DEV_15E2&CC_048000",
+      "PCI\\VEN_1022&DEV_15E2&SUBSYS_15E21022",
+      "PCI\\VEN_1022&DEV_15E2&SUBSYS_15E21022&REV_01"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15E2",
+      "PCI\\VEN_1022&DEV_15E2&REV_01"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "AMD",
+      "Version": "6.0.1.83",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "AMD",
+       "Version": "6.0.3.119",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15E4",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15E4&CC_1180",
+      "PCI\\VEN_1022&DEV_15E4&CC_118000",
+      "PCI\\VEN_1022&DEV_15E4&SUBSYS_15E41022",
+      "PCI\\VEN_1022&DEV_15E4&SUBSYS_15E41022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15E4",
+      "PCI\\VEN_1022&DEV_15E4&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc.",
+      "Version": "1.0.0.341",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_790B",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_790B&CC_0C05",
+      "PCI\\VEN_1022&DEV_790B&CC_0C0500",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022&REV_51"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_790B",
+      "PCI\\VEN_1022&DEV_790B&REV_51"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Advanced Micro Devices, Inc",
+      "Version": "5.12.0.44",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.0.0.26",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8168",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8168&CC_0200",
+      "PCI\\VEN_10EC&DEV_8168&CC_020000",
+      "PCI\\VEN_10EC&DEV_8168&SUBSYS_012310EC",
+      "PCI\\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8168",
+      "PCI\\VEN_10EC&DEV_8168&REV_15"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek",
+      "Version": "1168.27.50.920",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek",
+       "Version": "10.79.50.1003",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_B852",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_B852&CC_0280",
+      "PCI\\VEN_10EC&DEV_B852&CC_028000",
+      "PCI\\VEN_10EC&DEV_B852&SUBSYS_B85210EC",
+      "PCI\\VEN_10EC&DEV_B852&SUBSYS_B85210EC&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_B852",
+      "PCI\\VEN_10EC&DEV_B852&REV_00"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "6001.15.161.1",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6001.15.163.0",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "USB\\VID_0BDA&PID_B85B",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0BDA&PID_B85B",
+      "USB\\VID_0BDA&PID_B85B&REV_0000"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "Realtek Semiconductor Corp.",
+      "Version": "1.1067.2401.502",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "18.4038.2509.1901",
+       "Class": "Bluetooth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Model": "에이스매직 카무이 R3",
+   "Source": "profile only (IDs inferred from other models)",
+   "Devices": [
+    {
+     "Core": "ACPI\\AMDI0030",
+     "Class": "System",
+     "HardwareIds": [
+      "ACPI\\AMDI0030",
+      "ACPI\\VEN_AMDI&DEV_0030"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.136",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.2.0.134",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1007"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01",
+      "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&REV_1007"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.41",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices",
+       "Version": "10.0.1.30",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC12E8",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC12E8&REV_1002"
+     ],
+     "CompatibleIds": [
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269",
+      "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0269&REV_1002"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9626.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6.0.9590.1",
+       "Class": "MEDIA"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_15E7",
+     "Class": "Display",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_15E7&CC_0300",
+      "PCI\\VEN_1002&DEV_15E7&CC_030000",
+      "PCI\\VEN_1002&DEV_15E7&SUBSYS_01231002",
+      "PCI\\VEN_1002&DEV_15E7&SUBSYS_01231002&REV_C4"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_15E7",
+      "PCI\\VEN_1002&DEV_15E7&REV_C4"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc.",
+       "Version": "31.0.21924.61",
+       "Class": "Display"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1002&DEV_1637",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1002&DEV_1637&CC_0403",
+      "PCI\\VEN_1002&DEV_1637&CC_040300",
+      "PCI\\VEN_1002&DEV_1637&SUBSYS_16371002",
+      "PCI\\VEN_1002&DEV_1637&SUBSYS_16371002&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1002&DEV_1637",
+      "PCI\\VEN_1002&DEV_1637&REV_00"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "AMD",
+       "Version": "25.30.0.1",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15DF",
+     "Class": "SecurityDevices",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15DF&CC_1080",
+      "PCI\\VEN_1022&DEV_15DF&CC_108000",
+      "PCI\\VEN_1022&DEV_15DF&SUBSYS_15DF1022",
+      "PCI\\VEN_1022&DEV_15DF&SUBSYS_15DF1022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15DF",
+      "PCI\\VEN_1022&DEV_15DF&REV_00"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices Inc.",
+       "Version": "5.42.0.0",
+       "Class": "SecurityDevices"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_15E4",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_15E4&CC_1180",
+      "PCI\\VEN_1022&DEV_15E4&CC_118000",
+      "PCI\\VEN_1022&DEV_15E4&SUBSYS_15E41022",
+      "PCI\\VEN_1022&DEV_15E4&SUBSYS_15E41022&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_15E4",
+      "PCI\\VEN_1022&DEV_15E4&REV_00"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc.",
+       "Version": "1.0.0.341",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_1022&DEV_790B",
+     "Class": "System",
+     "HardwareIds": [
+      "PCI\\VEN_1022&DEV_790B&CC_0C05",
+      "PCI\\VEN_1022&DEV_790B&CC_0C0500",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022",
+      "PCI\\VEN_1022&DEV_790B&SUBSYS_790B1022&REV_51"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_1022&DEV_790B",
+      "PCI\\VEN_1022&DEV_790B&REV_51"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "2.0.0.26",
+       "Class": "System"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Advanced Micro Devices, Inc",
+       "Version": "5.12.0.44",
+       "Class": "System"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_8168",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_8168&CC_0200",
+      "PCI\\VEN_10EC&DEV_8168&CC_020000",
+      "PCI\\VEN_10EC&DEV_8168&SUBSYS_012310EC",
+      "PCI\\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_8168",
+      "PCI\\VEN_10EC&DEV_8168&REV_15"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "GMKtec G3 Ultra",
+       "Provider": "Realtek",
+       "Version": "10.79.50.1003",
+       "Class": "Net"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek",
+       "Version": "1168.27.50.920",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "PCI\\VEN_10EC&DEV_B852",
+     "Class": "Net",
+     "HardwareIds": [
+      "PCI\\VEN_10EC&DEV_B852&CC_0280",
+      "PCI\\VEN_10EC&DEV_B852&CC_028000",
+      "PCI\\VEN_10EC&DEV_B852&SUBSYS_B85210EC",
+      "PCI\\VEN_10EC&DEV_B852&SUBSYS_B85210EC&REV_00"
+     ],
+     "CompatibleIds": [
+      "PCI\\VEN_10EC&DEV_B852",
+      "PCI\\VEN_10EC&DEV_B852&REV_00"
+     ],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6001.15.163.0",
+       "Class": "Net"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "6001.15.161.1",
+       "Class": "Net"
+      }
+     ]
+    },
+    {
+     "Core": "USB\\VID_0BDA&PID_B85B",
+     "Class": "Bluetooth",
+     "HardwareIds": [
+      "USB\\VID_0BDA&PID_B85B",
+      "USB\\VID_0BDA&PID_B85B&REV_0000"
+     ],
+     "CompatibleIds": [],
+     "Evidence": "inferred",
+     "KnownGood": null,
+     "OtherModels": [
+      {
+       "Model": "firebat F1 (7640HS)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "18.4038.2509.1901",
+       "Class": "Bluetooth"
+      },
+      {
+       "Model": "firebat R3 (7430U)",
+       "Provider": "Realtek Semiconductor Corp.",
+       "Version": "1.1067.2401.502",
+       "Class": "Bluetooth"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
