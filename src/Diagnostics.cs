@@ -11,13 +11,16 @@ namespace SellingPoint {
  [DataMember] public List<DiagnosticDevice> Devices=new List<DiagnosticDevice>();
 }
 public static class Diagnostics {
- public const string AppVersionText="0.32";
+ public const string AppVersionText="0.33";
  /// <summary>Firmware placeholder instead of a real maker/model ("To be filled by O.E.M.", "Default string", "System manufacturer", ODM "Vendor"/"Quanta" …): use the mainboard's name instead.</summary>
  public static bool PlaceholderName(string value){string v=(value??"").Trim();return v.Length==0||System.Text.RegularExpressions.Regex.IsMatch(v,@"to be filled|default string|system (manufacturer|product name)|^o\.?e\.?m\.?$|^none$|not applicable|vendor|quanta|unknown|^x+$|^0+$",System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);}
  public static string SafeId(string value){
   string s=(value??"").Trim().ToUpperInvariant();string[] parts=s.Split('\\');if(parts.Length<2)return null;s=parts[0]+"\\"+parts[1];
   // Only standard model-level identifiers; never include device instance suffixes, Bluetooth/MAC IDs or storage identifiers.
-  if(Regex.IsMatch(s,@"^(PCI\\VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{2}|CC_[0-9A-F]{4,6}))*|(?:USB|HID)\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}(?:&(?:REV_[0-9A-F]{4}|MI_[0-9A-F]{2}|COL[0-9A-F]{2}))*|HDAUDIO\\FUNC_[0-9A-F]{2}&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{4}))*|ACPI\\(?:[A-Z]{3}[0-9A-F]{4}|[A-Z]{4}[0-9A-F]{4}|VEN_[A-Z0-9]{3,4}&DEV_[A-Z0-9]{4}))$"))return s;
+  // ACP\… (devices under AMD's audio co-processor: Bluetooth audio, digital microphone) and INTELAUDIO\… (devices under Intel Smart Sound) are
+  // chip IDs of the same kind as PCI/HDAUDIO ones. They were missing here until v0.33, so those devices dropped out of every model export
+  // and out of the device lists saved to USB — the firebat F1's two ACP audio devices never reached the driver DB for that reason.
+  if(Regex.IsMatch(s,@"^(PCI\\VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{2}|CC_[0-9A-F]{4,6}))*|(?:USB|HID)\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}(?:&(?:REV_[0-9A-F]{4}|MI_[0-9A-F]{2}|COL[0-9A-F]{2}))*|HDAUDIO\\FUNC_[0-9A-F]{2}&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{4}))*|ACPI\\(?:[A-Z]{3}[0-9A-F]{4}|[A-Z]{4}[0-9A-F]{4}|VEN_[A-Z0-9]{3,4}&DEV_[A-Z0-9]{4})|ACP\\DEVTYPE_[0-9A-F]{4}&DEVREV_[0-9A-F]{4}&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{2}))*|INTELAUDIO\\(?:FUNC_[0-9A-F]{2}|CTLR_DEV_[0-9A-F]{4}|DSP_CTLR_DEV_[0-9A-F]{4})&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{4}))*)$"))return s;
   return null;
  }
  public static string[] SafeIds(string[] ids){return (ids??new string[0]).Select(SafeId).Where(x=>x!=null).Distinct().ToArray();}
