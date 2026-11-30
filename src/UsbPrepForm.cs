@@ -13,6 +13,8 @@ public sealed class UsbPrepForm:Form {
  readonly RadioButton request=new RadioButton(),model=new RadioButton(),thisPc=new RadioButton(),network=new RadioButton();
  readonly ComboBox requests=new ComboBox(),models=new ComboBox(),drives=new ComboBox();readonly Label estimate=new Label(),hint=new Label();
  readonly Button go=new Button();
+ /// <summary>The person confirms the drivers are for their own PC before anything is downloaded (the drivers belong to their makers and must not be passed on).</summary>
+ readonly CheckBox own=new CheckBox();
  readonly string app;readonly PackageCatalog db;readonly List<Device> inventory;readonly List<UsbRequest> requestList;
  public UsbJob Job;
  /// <summary>Size of the network pack, computed beforehand off the UI thread (the chip selection reads the whole DB); -1 = not known.</summary>
@@ -46,7 +48,11 @@ public sealed class UsbPrepForm:Form {
   drives.DropDownStyle=ComboBoxStyle.DropDownList;drives.Width=400;foreach(var d in driveList.Where(x=>!x.System))drives.Items.Add(d);foreach(var d in driveList.Where(x=>x.System))drives.Items.Add(d);
   var def=UsbPacks.DefaultDrive(app);if(drives.Items.Count>0){int idx=def==null?0:drives.Items.Cast<UsbDrive>().ToList().FindIndex(x=>x.Root==def.Root);drives.SelectedIndex=Math.Max(0,idx);}add(drives);
   estimate.AutoSize=true;estimate.Margin=new Padding(0,10,0,4);estimate.MaximumSize=new Size(580,0);add(estimate);
-  hint.AutoSize=true;hint.ForeColor=Color.FromArgb(146,64,14);hint.MaximumSize=new Size(580,0);hint.Text="받은 드라이버는 본인 PC용이에요. 다른 사람에게 나눠 주거나 인터넷에 올리지 마세요.";add(hint);
+  hint.AutoSize=true;hint.ForeColor=Color.FromArgb(146,64,14);hint.MaximumSize=new Size(580,0);hint.Text="";add(hint);
+  // One short line: a check box does not wrap its text. The reason goes on the label below.
+  own.Text="받은 드라이버는 내 PC에만 쓰고, 다른 사람에게 주지 않을게요.";
+  own.AutoSize=true;own.Margin=new Padding(0,8,0,0);own.ForeColor=Color.FromArgb(146,64,14);own.CheckedChanged+=(s,e)=>Refresh2();add(own);
+  add(new Label{Text="드라이버의 저작권은 각 제조사에 있어서, 나눠 주거나 인터넷에 올리면 안 돼요. 체크해야 받을 수 있어요.",AutoSize=true,ForeColor=Color.FromArgb(100,110,125),Margin=new Padding(22,2,0,0),MaximumSize=new Size(556,0)});
   var bar=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true,FlowDirection=FlowDirection.RightToLeft,Padding=new Padding(12),BackColor=Color.FromArgb(248,250,252)};
   go.Text="받기 시작";go.AutoSize=true;go.Padding=new Padding(16,6,16,6);go.FlatStyle=FlatStyle.Flat;go.BackColor=Color.FromArgb(22,163,74);go.ForeColor=Color.White;go.FlatAppearance.BorderSize=0;
   var cancel=new Button{Text="취소",DialogResult=DialogResult.Cancel,AutoSize=true,Padding=new Padding(12,6,12,6)};bar.Controls.Add(go);bar.Controls.Add(cancel);
@@ -78,8 +84,9 @@ public sealed class UsbPrepForm:Form {
   long bytes=Estimate();var drive=drives.SelectedItem as UsbDrive;string size=bytes>0?"약 "+UsbPacks.Size(bytes):"";
   string extra=Kind=="thispc"?" + 지금 드라이버 백업 (보통 0.3~1.5GB)":Kind=="request"?" + Microsoft 서버에서 더 받을 수 있음 (보통 1GB 이내)":"";
   estimate.Text=(size.Length>0?"받을 크기 "+size+extra:Kind=="request"?"그 PC에 필요한 드라이버를 Microsoft 서버에서 찾아 받아요":"받을 크기 확인 중")+(drive!=null?" · 저장할 곳 여유 "+UsbPacks.Size(drive.Free):"");
-  go.Enabled=drive!=null&&(Kind!="request"||SelectedRequest()!=null)&&(Kind!="model"||models.SelectedItem!=null);
-  hint.Text=drive!=null&&drive.System?"선택한 곳은 Windows 드라이브예요. 포맷하면 함께 지워지니 USB나 다른 드라이브를 고르세요.":"받은 드라이버는 본인 PC용이에요. 다른 사람에게 나눠 주거나 인터넷에 올리지 마세요.";
+  go.Enabled=own.Checked&&drive!=null&&(Kind!="request"||SelectedRequest()!=null)&&(Kind!="model"||models.SelectedItem!=null);
+  go.BackColor=go.Enabled?Color.FromArgb(22,163,74):Color.FromArgb(160,174,192); // grey until the box is ticked, so it is clear why it cannot be pressed yet
+  hint.Text=drive!=null&&drive.System?"선택한 곳은 Windows 드라이브예요. 포맷하면 함께 지워지니 USB나 다른 드라이브를 고르세요.":"";
  }
  void Accept(){
   var drive=drives.SelectedItem as UsbDrive;if(drive==null)return;

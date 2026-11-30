@@ -23,7 +23,7 @@ public static class PackageTransfer {
   FindClose(handle);return LinkTag(data.ReparseTag);
  }
  public static void NoLinks(string path){for(string p=Path.GetFullPath(path);!String.IsNullOrEmpty(p);p=Path.GetDirectoryName(p)){if((Directory.Exists(p)||File.Exists(p))&&IsLink(p))throw new IOException("링크(바로 가기 폴더)로 연결된 경로는 사용할 수 없습니다: "+p);}}
- public const string Agent="SellingPointDriverHelper/0.33";
+ public const string Agent="SellingPointDriverHelper/0.34";
  /// <summary>
  /// Download <paramref name="uri"/> into <paramref name="part"/>, continuing a partial file with an HTTP Range request instead of starting over
  /// (packages are up to 3 GB; one Wi-Fi or phone-tether stall must not throw the download away). Up to 4 attempts with a pause in between.
