@@ -341,7 +341,7 @@ public sealed partial class MainForm:Form {
   var ways=new List<string>();
   if(wifi)ways.Add("와이파이: 아래 '와이파이 연결'을 눌러 공유기를 고르세요.");
   if(wired)ways.Add("유선 랜: 공유기에 연결된 랜선을 이 PC에 꽂으세요.");
-  ways.Add("안드로이드 휴대폰: USB 케이블 연결 → 설정 → 연결 → 모바일 핫스팟 및 테더링 → 'USB 테더링' 켜기 (드라이버 필요 없음)");
+  ways.Add("안드로이드 휴대폰: 데이터가 되는 USB 케이블로 연결 → 휴대폰 설정 → 연결 → 모바일 핫스팟 및 테더링 → 'USB 테더링' 켜기 (드라이버 필요 없음)\n     · 메뉴가 다르면 설정에서 '테더링' 검색 · 켤 수 없으면 케이블을 바꿔 보세요 · 휴대폰이 와이파이에 붙어 있으면 데이터를 쓰지 않아요\n     · 아이폰은 Apple 드라이버가 필요해요: 더보기 → 도움말의 '휴대폰 USB 테더링 자세히'");
   ways.Add("다른 PC에서 받기: "+(savedRequest!=null?"이 PC의 장치 목록을 USB("+Path.GetPathRoot(savedRequest).TrimEnd('\\')+")에 저장했어요. 인터넷 되는 PC에서 이 USB의 프로그램을 실행해 드라이버를 담아 오세요.":"USB를 꽂고 아래 '이 PC 장치 목록 저장' → 인터넷 되는 PC에서 그 USB의 프로그램을 실행해 드라이버를 담아 오세요."));
   string[] marks={"①","②","③","④"};text.Append("\n");for(int i=0;i<ways.Count;i++)text.Append("\n"+marks[i]+" "+ways[i]);
   text.Append("\n\n인터넷이 연결되면 자동으로 다시 찾아요.");
