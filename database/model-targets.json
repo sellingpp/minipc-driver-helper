@@ -1807,12 +1807,40 @@
      "Core": "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2",
      "Class": "MEDIA",
      "HardwareIds": [
+      "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2&SUBSYS_102215E2&REV_63",
+      "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2&SUBSYS_102215E2",
+      "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2"
+     ],
+     "CompatibleIds": [
       "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2&REV_63",
       "ACP\\DEVTYPE_0004&DEVREV_0000&VEN_1022&DEV_15E2"
      ],
-     "CompatibleIds": [],
-     "Evidence": "inferred",
-     "KnownGood": null,
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "AMD",
+      "Version": "6.0.3.61",
+      "Windows": "10.0.26100"
+     },
+     "OtherModels": []
+    },
+    {
+     "Core": "ACP\\DEVTYPE_0002&DEVREV_0000&VEN_1022&DEV_15E2",
+     "Class": "MEDIA",
+     "HardwareIds": [
+      "ACP\\DEVTYPE_0002&DEVREV_0000&VEN_1022&DEV_15E2&SUBSYS_102215E2&REV_63",
+      "ACP\\DEVTYPE_0002&DEVREV_0000&VEN_1022&DEV_15E2&SUBSYS_102215E2",
+      "ACP\\DEVTYPE_0002&DEVREV_0000&VEN_1022&DEV_15E2"
+     ],
+     "CompatibleIds": [
+      "ACP\\DEVTYPE_0002&DEVREV_0000&VEN_1022&DEV_15E2&REV_63",
+      "ACP\\DEVTYPE_0002&DEVREV_0000&VEN_1022&DEV_15E2"
+     ],
+     "Evidence": "installed",
+     "KnownGood": {
+      "Provider": "AMD",
+      "Version": "6.0.3.61",
+      "Windows": "10.0.26100"
+     },
      "OtherModels": []
     }
    ]

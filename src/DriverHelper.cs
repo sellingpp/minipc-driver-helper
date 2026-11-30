@@ -65,9 +65,14 @@ public static class Native {
  [DllImport("cfgmgr32.dll", CharSet=CharSet.Unicode)] static extern int CM_Get_DevNode_PropertyW(uint devInst, ref DevPropKey key, out uint type, byte[] buffer, ref uint size, uint flags);
  static readonly Guid DriverProps=new Guid("a8b865dd-2e3d-4094-ad97-e593a70c75d6");
  static byte[] DeviceProperty(uint devInst,uint pid){var key=new DevPropKey{Fmtid=DriverProps,Pid=pid};uint type,size=0;CM_Get_DevNode_PropertyW(devInst,ref key,out type,null,ref size,0);if(size==0||size>4096)return null;var buffer=new byte[size];return CM_Get_DevNode_PropertyW(devInst,ref key,out type,buffer,ref size,0)==0?buffer:null;}
- /// <summary>Fill rank/date/matching ID of the installed driver; leaves the "unknown" defaults when Windows has none (no driver) or the call fails.</summary>
+ static string DeviceText(uint devInst,uint pid){var b=DeviceProperty(devInst,pid);if(b==null||b.Length<2)return null;string s=Encoding.Unicode.GetString(b);int end=s.IndexOf('\0');if(end>=0)s=s.Substring(0,end);s=s.Trim();return s.Length>0?s:null;}
+ /// <summary>Fill rank/date/matching ID of the installed driver; leaves the "unknown" defaults when Windows has none (no driver) or the call fails.
+ /// Version, INF and provider are also taken from the device itself (3 version, 5 INF, 9 provider) when Windows has them: the WMI list they come
+ /// from otherwise (Win32_PnPSignedDriver) is not refreshed right after an install — on a real PC it still showed the old or an empty version
+ /// minutes later, so every finished install was reported as "not confirmed".</summary>
  public static void ReadInstalled(Device d){
   try{uint inst;if(CM_Locate_DevNodeW(out inst,d.Id,0)!=0)return;
+   string version=DeviceText(inst,3);if(version!=null){d.Version=version;string inf=DeviceText(inst,5);if(inf!=null)d.Inf=inf;string provider=DeviceText(inst,9);if(provider!=null)d.Provider=provider;}
    var rank=DeviceProperty(inst,14);if(rank!=null&&rank.Length>=4)d.InstalledRank=BitConverter.ToInt32(rank,0);
    var date=DeviceProperty(inst,2);if(date!=null&&date.Length>=8){long ft=BitConverter.ToInt64(date,0);if(ft>0)d.InstalledDate=DateTime.FromFileTimeUtc(ft).Date;}
    var match=DeviceProperty(inst,8);if(match!=null&&match.Length>=2)d.MatchingId=Encoding.Unicode.GetString(match).TrimEnd('\0');

@@ -34,6 +34,9 @@ public sealed class InstallReport {
  public int NotApplied{get{return Outcomes.Count-Applied;}}
 }
 public static class InstallEngine {
+ /// <summary>Set once the person chose to go on without a restore point; later installs of the same run do not ask again (on a PC with System
+ /// Protection off it fails the same way every time).</summary>
+ public static bool RestoreFailureAccepted;
  /// <summary>Warning about where the program runs (USB controller driver while running from USB …); null = fine. Set by the program.</summary>
  public static Func<List<PlanItem>,string> LocationWarning=items=>null;
  public static Func<string> SetupApiLog=()=>InstallSafety.SetupApiLog;
@@ -122,8 +125,9 @@ public static class InstallEngine {
    }
    if(o.RestorePoint){
     phase("복원 지점 만드는 중 (1~2분)");string why=Platform.RestorePoint(log);
-    if(why!=null){if(o.Confirm==null)log("복원 지점을 만들지 못했지만 계속합니다: "+why);
-     else if(!o.Confirm("복원 지점을 만들지 못했습니다.\n"+why+"\n\n시스템 보호가 꺼져 있으면 Windows가 복원 지점을 만들 수 없습니다."+(o.BackupDir!=null?" 드라이버 백업은 계속 진행합니다.":"")+"\n\n설치를 계속할까요?"))throw new OperationCanceledException("복원 지점 실패 후 취소");}
+    if(why!=null){if(o.Confirm==null||RestoreFailureAccepted)log("복원 지점을 만들지 못했지만 계속합니다: "+why);
+     else if(!o.Confirm("복원 지점을 만들지 못했어요.\n\n새로 설치한 Windows는 '시스템 보호'가 꺼져 있어서 복원 지점을 만들 수 없는 경우가 많아요."+(o.BackupDir!=null?" 지금 드라이버 백업은 그대로 진행해요.":"")+"\n(Windows가 알려 준 이유: "+why+")\n\n복원 지점 없이 설치를 계속할까요?"))throw new OperationCanceledException("복원 지점 실패 후 취소");
+     else RestoreFailureAccepted=true;}
    }
    if(o.BackupDir!=null){
     phase("기존 드라이버 백업 중");token.ThrowIfCancellationRequested();

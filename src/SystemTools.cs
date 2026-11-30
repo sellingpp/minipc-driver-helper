@@ -46,12 +46,18 @@ public static class SystemTools {
   var lines=new List<string>();int exit;
   try{exit=RunRestorePoint("DEVICE_DRIVER_INSTALL",true,lines,log);}catch(Exception ex){return ex.Message;}
   lock(lines){if(exit==0){log(lines.Any(l=>l.Contains("RECENT"))?"새 복원 지점은 만들지 못했지만 최근 24시간 안의 복원 지점이 있어 그것을 사용합니다.":"설치 직전 복원 지점을 만들었습니다.");return null;}
-   return exit==2?"Windows가 새 복원 지점을 만들지 않았습니다.":String.Join(" ",lines.Where(l=>!String.IsNullOrWhiteSpace(l)).Take(3));}
+   return exit==2?"Windows가 새 복원 지점을 만들지 않았습니다.":RestoreReason(lines);}
  }
- /// <summary>Restore point on request (menu): MODIFY_SETTINGS type, no fallback.</summary>
+ /// <summary>The one line Windows gave as the reason. The tool's own command line (a very long encoded script) and PowerShell's progress records
+ /// are left out: on a new Windows, where System Protection is off, they filled the whole question box with unreadable text.</summary>
+ public static string RestoreReason(IEnumerable<string> lines){
+  string reason=(lines??new string[0]).Select(l=>(l??"").Trim()).FirstOrDefault(l=>l.Length>0&&!l.StartsWith("powershell.exe",StringComparison.OrdinalIgnoreCase)&&!l.StartsWith("#<")&&!l.StartsWith("<")&&!l.StartsWith("종료 코드")&&l!="NOT_CREATED");
+  if(reason==null)return "Windows가 이유를 알려 주지 않았습니다.";
+  return reason.Length>200?reason.Substring(0,200)+"…":reason;
+ } /// <summary>Restore point on request (menu): MODIFY_SETTINGS type, no fallback.</summary>
  public static string ManualRestorePoint(Action<string> log){
   var lines=new List<string>();int exit=RunRestorePoint("MODIFY_SETTINGS",false,lines,log);
-  return exit==0?null:"복원 지점을 만들지 못했습니다. 시스템 보호(제어판 > 시스템 > 시스템 보호)가 켜져 있는지 확인하세요. "+String.Join(" ",lines.Where(l=>!String.IsNullOrWhiteSpace(l)&&l.Trim()!="NOT_CREATED").Take(2));
+  return exit==0?null:"복원 지점을 만들지 못했습니다. 시스템 보호(제어판 > 시스템 > 시스템 보호)가 켜져 있는지 확인하세요. "+RestoreReason(lines);
  }
  public static void Backup(string path,Action<string> log){Directory.CreateDirectory(path);Backend.RequireSuccess(Backend.Run(Backend.Pnp,"/export-driver * "+Backend.Quote(path),log));log("백업 위치: "+path);}
  /// <summary>Maker and model of this PC from the firmware (the mainboard's name when the firmware only has a placeholder).</summary>
