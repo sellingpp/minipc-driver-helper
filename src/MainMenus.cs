@@ -19,12 +19,12 @@ public sealed partial class MainForm {
   m.Items.Add(Item("다시 검색  (F5)",()=>Fire(()=>Search()),Idle));
   m.Items.Add(Item("드라이버 폴더 추가… (받아 둔 제조사 드라이버)",()=>Fire(()=>AddFolder()),Idle));
   m.Items.Add(Item("이 PC 장치 목록을 USB에 저장 (다른 PC에서 받기)",()=>Fire(()=>SaveDeviceList()),Idle));
-  if(result!=null&&InstallSafety.AmdGraphics(result.Inventory))m.Items.Add(Item("AMD Software 받기 (그래픽 설정 앱 · AMD 공식 사이트)",()=>SystemTools.Open(InstallSafety.AmdPage)));
+  if(result!=null&&InstallSafety.AmdGraphics(result.Inventory))m.Items.Add(Item(InstallSafety.AmdButton+" (최신 그래픽 드라이버·설정 앱 · AMD 공식 사이트)",()=>SystemTools.Open(InstallSafety.AmdPage)));
   m.Items.Add(new ToolStripSeparator());
   var options=new ToolStripMenuItem("설치 옵션");
   options.DropDownItems.Add(Check("설치 전에 복원 지점 만들기 (권장)",optRestore,v=>optRestore=v));
   options.DropDownItems.Add(Check("설치 전에 지금 드라이버 백업 (권장)",optBackup,v=>optBackup=v));
-  options.DropDownItems.Add(Check("정상 장치도 새 버전으로 업데이트",optNewer,v=>{optNewer=v;if(Idle)Fire(()=>Search());}));
+  options.DropDownItems.Add(Check("정상 장치도 새 버전으로 업데이트 (다른 계열 드라이버 포함)",optNewer,v=>{optNewer=v;if(Idle)Fire(()=>Search());}));
   m.Items.Add(options);
   var tools=new ToolStripMenuItem("Windows 도구");string sys=Environment.GetFolderPath(Environment.SpecialFolder.System);
   tools.DropDownItems.Add(Item("장치 관리자",()=>SystemTools.Open(Path.Combine(sys,"devmgmt.msc"))));

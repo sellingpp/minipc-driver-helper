@@ -149,7 +149,7 @@ public sealed partial class MainForm {
   int left=result!=null&&result.Online?result.Unresolved.Count:0,others=left-makers.Sum(v=>v.Devices);
   // Optional: AMD's settings app (the helper installs drivers only). Needs internet; AMD's tool is downloaded and run by the person on amd.com.
   bool amdTool=makers.Any(v=>v.Vendor=="AMD");
-  string appTip=result!=null&&result.Online?InstallSafety.AmdSoftwareTip(InstallSafety.AmdGraphics(result.Inventory),Platform.AmdSoftwareInstalled(),amdTool):null;
+  string appTip=result!=null&&result.Online?InstallSafety.AmdSoftwareTip(InstallSafety.AmdGraphics(result.Inventory),Platform.AmdSoftwareInstalled(),amdTool,InstallSafety.AmdGraphicsDriverDate(result.Inventory)):null;
   var buttons=new List<Button>();
   if(left>0){
    // Not finished yet: devices are still without a driver. The headline says so and the next step is the highlighted button.
@@ -164,7 +164,7 @@ public sealed partial class MainForm {
    var failed=reportButton();Style(failed,true);failed.Padding=new Padding(10,4,10,4);
    ShowBanner(WarnBack,WarnInk,"설치하지 못한 장치가 있어요. 목록에서 다시 체크해서 한 번 더 설치해 보고, 계속 안 되면 결과 보고서를 확인하세요.",failed);return;
   }
-  buttons.Add(reportButton());if(appTip!=null)buttons.Add(BannerButton("AMD Software 받기",()=>SystemTools.Open(InstallSafety.AmdPage)));
+  buttons.Add(reportButton());if(appTip!=null)buttons.Add(BannerButton(InstallSafety.AmdButton,()=>SystemTools.Open(InstallSafety.AmdPage)));
   ShowBanner(OkBack,OkInk,"설치 결과: "+summary+"."+(appTip!=null?" "+appTip:""),buttons.ToArray());
  }
  void ShowRebootBanner(){ShowBanner(OkBack,OkInk,"드라이버 설치를 마치려면 재부팅이 필요해요. 재부팅한 뒤 이 프로그램을 한 번 더 실행해 주세요. 남은 드라이버가 있는지 확인해요. (다른 프로그램의 작업은 먼저 저장하세요.)",BannerButton("지금 재부팅",()=>Reboot(),true));}

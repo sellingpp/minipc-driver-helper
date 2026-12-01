@@ -20,6 +20,8 @@ public sealed class Device {
  public int Problem;
  /// <summary>Installed driver as Windows recorded it (DEVPKEY_Device_DriverRank / DriverDate / MatchingDeviceId); -1 / MinValue / null when unknown.</summary>
  public int InstalledRank=-1; public DateTime InstalledDate=DateTime.MinValue; public string MatchingId;
+ /// <summary>The installed driver's own INF name ("rt25cx21x64.inf") behind Windows' published name ("oem12.inf"); null when not known.</summary>
+ public string OriginalInf;
  public string Status { get { return Problem == 28 ? "미설치 (코드 28)" : Problem == 0 ? "정상" : Problem == 22 ? "사용 안 함 (코드 22)" : Problem == 43 ? "장치 오류 (코드 43)" : "문제 코드 " + Problem; } }
 }
 public sealed class Candidate {
@@ -65,6 +67,14 @@ public static class Native {
  [DllImport("cfgmgr32.dll", CharSet=CharSet.Unicode)] static extern int CM_Get_DevNode_PropertyW(uint devInst, ref DevPropKey key, out uint type, byte[] buffer, ref uint size, uint flags);
  static readonly Guid DriverProps=new Guid("a8b865dd-2e3d-4094-ad97-e593a70c75d6");
  static byte[] DeviceProperty(uint devInst,uint pid){var key=new DevPropKey{Fmtid=DriverProps,Pid=pid};uint type,size=0;CM_Get_DevNode_PropertyW(devInst,ref key,out type,null,ref size,0);if(size==0||size>4096)return null;var buffer=new byte[size];return CM_Get_DevNode_PropertyW(devInst,ref key,out type,buffer,ref size,0)==0?buffer:null;}
+ [DllImport("setupapi.dll", CharSet=CharSet.Unicode, SetLastError=true)] static extern bool SetupGetInfDriverStoreLocationW(string fileName, IntPtr alternatePlatform, string localeName, StringBuilder returnBuffer, int returnBufferSize, out int requiredSize);
+ /// <summary>The driver's own INF name for a published one (oem12.inf → rt25cx21x64.inf, from its Driver Store folder); an in-box INF is its own name; null when unknown.</summary>
+ public static string OriginalInf(string inf){
+  string name=Path.GetFileName((inf??"").Trim());if(name.Length==0)return null;
+  if(!name.StartsWith("oem",StringComparison.OrdinalIgnoreCase))return name;
+  try{var buffer=new StringBuilder(1024);int needed;if(SetupGetInfDriverStoreLocationW(name,IntPtr.Zero,null,buffer,buffer.Capacity,out needed))return Path.GetFileName(buffer.ToString());}catch(Exception){}
+  return null;
+ }
  static string DeviceText(uint devInst,uint pid){var b=DeviceProperty(devInst,pid);if(b==null||b.Length<2)return null;string s=Encoding.Unicode.GetString(b);int end=s.IndexOf('\0');if(end>=0)s=s.Substring(0,end);s=s.Trim();return s.Length>0?s:null;}
  /// <summary>Fill rank/date/matching ID of the installed driver; leaves the "unknown" defaults when Windows has none (no driver) or the call fails.
  /// Version, INF and provider are also taken from the device itself (3 version, 5 INF, 9 provider) when Windows has them: the WMI list they come
@@ -159,7 +169,7 @@ public static class Backend {
    string id=Value(r,"PNPDeviceID"); if(id.Length==0) continue;
    string[] current; if(!installed.TryGetValue(id,out current)) current=new[]{"","",""};
    var device=new Device {Id=id,Name=Value(r,"Name"),Class=Value(r,"PNPClass"),HardwareIds=r["HardwareID"] as string[] ?? new string[0],CompatibleIds=r["CompatibleID"] as string[] ?? new string[0],Problem=Convert.ToInt32(r["ConfigManagerErrorCode"]),Version=current[0],Inf=current[1],Provider=current[2]};
-   if(device.Problem!=28)Native.ReadInstalled(device);devices.Add(device);
+   if(device.Problem!=28){Native.ReadInstalled(device);if(!String.IsNullOrEmpty(device.Inf))device.OriginalInf=Native.OriginalInf(device.Inf);}devices.Add(device);
   }
   return devices.OrderByDescending(d=>d.Problem!=0).ThenBy(d=>d.Name).ToList();
  }

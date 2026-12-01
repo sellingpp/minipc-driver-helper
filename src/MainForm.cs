@@ -236,9 +236,14 @@ public sealed partial class MainForm:Form {
  string StatusText(PlanItem i){
   if(!String.IsNullOrEmpty(i.State))return Display(i.State);
   if(i.Source==PlanSource.None)return (result==null||result.Online?"찾지 못함 · ":"")+ShortNote(i.Note);
-  if(i.Selected)return "설치 예정 · "+Need(i.Device);
+  if(i.Selected)return "설치 예정 · "+Need(i);
   if(!String.IsNullOrEmpty(i.Hint))return i.Hint;
-  return (i.Auto?"선택 안 함 · ":"직접 확인 후 선택 · ")+Need(i.Device);
+  return (i.Auto?"선택 안 함 · ":"직접 확인 후 선택 · ")+Need(i);
+ }
+ /// <summary>Why the row is there; a newer version of the installed driver says so with the version it replaces.</summary>
+ string Need(PlanItem i){
+  if(i.Source==PlanSource.Package&&i.Package!=null&&i.Package.MatchStatus==MatchKind.Same&&i.Package.AgeStatus==AgeKind.Newer)return "새 버전 · 지금 "+(String.IsNullOrEmpty(i.Device.Version)?"버전 모름":i.Device.Version);
+  return Need(i.Device);
  }
  /// <summary>Engine result texts in the words people use ("설치"), for the list and the summary. The engine texts themselves stay as they are (reports, exit codes).</summary>
  internal static string Display(string state){
@@ -310,7 +315,7 @@ public sealed partial class MainForm:Form {
   var requests=UsbPacks.FindRequests(DriverSources.DefaultRoots(app)).Where(q=>!OwnRequest(q.File)).ToList();
   if(requests.Count>0){var q=requests[0];ShowBanner(InfoBack,InfoInk,"이 USB에 다른 PC("+q.Label+")의 장치 목록이 있어요 ("+q.Saved.ToString("M/d HH:mm")+" 저장, 드라이버가 필요한 장치 "+q.Needed+"개). 그 PC에 필요한 드라이버를 받아 USB에 담을까요?",BannerButton("그 PC용 드라이버 받기",()=>Fire(()=>UsbClicked(q)),install==0));return;}
   var makers=r.OnlineFailed?new List<VendorTool>():InstallSafety.VendorTools(r.Unresolved.Select(i=>i.Device));
-  bool amdTool=makers.Any(v=>v.Vendor=="AMD");string appTip=InstallSafety.AmdSoftwareTip(InstallSafety.AmdGraphics(r.Inventory),Platform.AmdSoftwareInstalled(),amdTool);
+  bool amdTool=makers.Any(v=>v.Vendor=="AMD");string appTip=InstallSafety.AmdSoftwareTip(InstallSafety.AmdGraphics(r.Inventory),Platform.AmdSoftwareInstalled(),amdTool,InstallSafety.AmdGraphicsDriverDate(r.Inventory));
   if(makers.Count>0){
    // e.g. AMD graphics of an older Ryzen mini PC: Microsoft only has PC-maker-locked uploads, AMD's own tool installs it.
    int others=unresolved-makers.Sum(v=>v.Devices);
@@ -318,7 +323,7 @@ public sealed partial class MainForm:Form {
    ShowBanner(install>0?InfoBack:WarnBack,install>0?InfoInk:WarnInk,text,makers.Take(2).Select(v=>BannerButton(v.Button,()=>SystemTools.Open(v.Page),install==0)).ToArray());
   }
   else if(unresolved>0&&install==0)ShowBanner(WarnBack,WarnInk,"못 찾은 장치는 목록에서 오른쪽 클릭 → 'Microsoft 카탈로그에서 찾아보기'로 확인하거나, PC 제조사 홈페이지에서 받은 드라이버를 더보기 → '드라이버 폴더 추가'로 넣어 주세요.",BannerButton("다시 검색",()=>Fire(()=>Search())));
-  else if(install==0&&unresolved==0&&appTip!=null)ShowBanner(InfoBack,InfoInk,"드라이버는 모두 설치되어 있어요. "+appTip,BannerButton("AMD Software 받기",()=>SystemTools.Open(InstallSafety.AmdPage)));
+  else if(install==0&&unresolved==0&&appTip!=null)ShowBanner(InfoBack,InfoInk,"드라이버는 모두 설치되어 있어요. "+appTip,BannerButton(InstallSafety.AmdButton,()=>SystemTools.Open(InstallSafety.AmdPage)));
   else HideBanner();
  }
  /// <summary>

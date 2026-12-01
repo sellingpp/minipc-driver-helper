@@ -11,7 +11,7 @@ namespace SellingPoint {
  [DataMember] public List<DiagnosticDevice> Devices=new List<DiagnosticDevice>();
 }
 public static class Diagnostics {
- public const string AppVersionText="0.34";
+ public const string AppVersionText="0.35";
  /// <summary>Firmware placeholder instead of a real maker/model ("To be filled by O.E.M.", "Default string", "System manufacturer", ODM "Vendor"/"Quanta" …): use the mainboard's name instead.</summary>
  public static bool PlaceholderName(string value){string v=(value??"").Trim();return v.Length==0||System.Text.RegularExpressions.Regex.IsMatch(v,@"to be filled|default string|system (manufacturer|product name)|^o\.?e\.?m\.?$|^none$|not applicable|vendor|quanta|unknown|^x+$|^0+$",System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);}
  public static string SafeId(string value){

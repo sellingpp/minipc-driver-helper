@@ -1,1 +1,1 @@
-﻿namespace SellingPoint {public static class PackageTrust {public const string ManifestSha256="5f28c99189e50e00005fe8cd941b4afd8cde095f2bb1859dde46dac4267a68ec";}}
+﻿namespace SellingPoint {public static class PackageTrust {public const string ManifestSha256="d53ca7ac773580b3770ffe5272714341b927c3e50f41bb38233aeccf0386f752";}}

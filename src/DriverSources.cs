@@ -30,9 +30,18 @@ public static class DriverSources {
  static readonly HashSet<string> Skip=new HashSet<string>(new[]{"System Volume Information","Windows","Windows.old","Program Files","Program Files (x86)","ProgramData","Users","PerfLogs","Recovery","Config.Msi","Documents and Settings","node_modules",".git"},StringComparer.OrdinalIgnoreCase);
  internal static Func<IEnumerable<string>> RootProbe=()=>{
   var list=new List<string>();string system="";try{system=System.IO.Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows))??"";}catch{}
-  foreach(var drive in DriveInfo.GetDrives()){try{if(!drive.IsReady||drive.DriveType==DriveType.CDRom||drive.DriveType==DriveType.Network||drive.DriveType==DriveType.Ram)continue;if(String.Equals(drive.Name,system,StringComparison.OrdinalIgnoreCase))continue;list.Add(drive.RootDirectory.FullName);}catch{}}
+  foreach(var drive in DriveInfo.GetDrives()){try{if(!drive.IsReady||drive.DriveType==DriveType.CDRom||drive.DriveType==DriveType.Network||drive.DriveType==DriveType.Ram)continue;if(String.Equals(drive.Name,system,StringComparison.OrdinalIgnoreCase))continue;if(CloudDrive(drive.VolumeLabel))continue;list.Add(drive.RootDirectory.FullName);}catch{}}
   return list;
  };
+ /// <summary>
+ /// Cloud drives that appear as a local disk ("Google Drive" for desktop: a fixed FAT32 drive). Listing their folders fetches them from the internet,
+ /// so the three-level folder scan took minutes on the maintainer's PC (2026-12-02). Drivers are not kept there.
+ /// </summary>
+ public static bool CloudDrive(string label){
+  string l=(label??"").Trim();
+  foreach(string c in new[]{"Google Drive","GoogleDrive","pCloud","Box","Dropbox","MEGA","iCloud","NAVER MYBOX","MYBOX"})if(l.StartsWith(c,StringComparison.OrdinalIgnoreCase))return true;
+  return false;
+ }
  /// <summary>Scan the given roots (drive roots, program folder; three levels deep) for driver packs made by this program, backup folders, offline packs and plain INF folders.</summary>
  public static List<DriverSource> Discover(IEnumerable<string> roots){
   var found=new List<DriverSource>();var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -118,7 +127,8 @@ public static class DriverSources {
    if(ordered[0].Kind!=DriverSource.Kinds.Backup||ordered[0].Model!="GMKtec M8"||ordered[1].Kind!=DriverSource.Kinds.OfflinePack||!ordered[1].Path.EndsWith("offline-pack")||ordered[2].Kind!=DriverSource.Kinds.InfFolder)throw new Exception("Prioritise order");
    if(!BackupFolderName("미니스포럼 UM890pro").StartsWith(BackupPrefix+"미니스포럼UM890pro-"))throw new Exception("Backup folder name");
    if(ReadManifest(plain)!=null)throw new Exception("Manifest absent");
-   Console.WriteLine("PASS USB driver source discovery: backup manifest, offline pack, INF folder, noise folders ignored, priority order");
+   if(!CloudDrive("Google Drive")||!CloudDrive("pCloud Drive")||CloudDrive("새 볼륨")||CloudDrive("USB DRIVE")||CloudDrive(null))throw new Exception("cloud drives are not scanned");
+   Console.WriteLine("PASS USB driver source discovery: backup manifest, offline pack, INF folder, noise folders ignored, cloud drives skipped, priority order");
   }finally{try{Directory.Delete(root,true);}catch{}}
  }
 }

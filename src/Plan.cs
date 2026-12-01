@@ -12,8 +12,10 @@ namespace SellingPoint {
 /// <summary>A package from the signed DB that matches a device, with its status against the installed driver.</summary>
 public sealed class PackageChoice {
  public Device Device;public PackageMatch Match;public bool Selected;public List<PackageMatch> Options;public MatchKind MatchStatus;public AgeKind AgeStatus;
- public void Evaluate(bool competing,bool includeNewer){MatchStatus=DriverStatus.Match(Device,Match.Rank);AgeStatus=DriverStatus.Age(Device,DriverCatalog.ParseDate(Match.Driver.DriverDate),Match.Driver.DriverVersion);Selected=DriverStatus.AutoSelect(Device,MatchStatus,AgeStatus,Match.Rank,competing,includeNewer);}
- public string StatusText{get{return DriverStatus.Label(Device,MatchStatus,AgeStatus,Match.Rank);}}
+ /// <summary>A newer version of the same maker's driver than the one installed (DriverStatus.SameDriverNewer).</summary>
+ public bool SameDriverNewer;
+ public void Evaluate(bool competing,bool includeNewer){MatchStatus=DriverStatus.Match(Device,Match.Rank);AgeStatus=DriverStatus.Age(Device,DriverCatalog.ParseDate(Match.Driver.DriverDate),Match.Driver.DriverVersion);SameDriverNewer=MatchStatus==MatchKind.Same&&DriverStatus.SameDriverNewer(Device,Match.Driver.Provider,Match.Driver.DriverVersion,Match.Driver.Inf,AgeStatus);Selected=DriverStatus.AutoSelect(Device,MatchStatus,AgeStatus,Match.Rank,competing,includeNewer,SameDriverNewer);}
+ public string StatusText{get{return SameDriverNewer?"같은 제조사 드라이버의 새 버전 · 지금 "+Device.Version:DriverStatus.Label(Device,MatchStatus,AgeStatus,Match.Rank);}}
 }
 public enum PlanSource {Package,Catalog,Local,WindowsUpdate,None}
 /// <summary>One line of the result list: a device and the driver chosen for it (or why none was found).</summary>
@@ -123,7 +125,7 @@ public static class SearchEngine {
  public static bool Shown(PackageChoice c,bool includeNewer){
   if(TierSearch.Reinstallable(c.Device))return true;
   if(c.MatchStatus==MatchKind.Missing||c.MatchStatus==MatchKind.Better)return true;
-  return includeNewer&&c.MatchStatus==MatchKind.Same&&c.AgeStatus==AgeKind.Newer;
+  return (includeNewer||c.SameDriverNewer)&&c.MatchStatus==MatchKind.Same&&c.AgeStatus==AgeKind.Newer;
  }
  static PackageChoice Choice(Device d,List<PackageMatch> found,bool includeNewer){
   var first=found[0];bool competing=found.Skip(1).Any(m=>m.Rank==first.Rank&&m.Driver.DriverVersion==first.Driver.DriverVersion&&m.Driver.DriverDate==first.Driver.DriverDate);

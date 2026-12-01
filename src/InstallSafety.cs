@@ -64,9 +64,22 @@ public static class InstallSafety {
  /// person downloads and runs on amd.com (AMD allows downloads only from its site, and its terms are accepted in AMD's installer). Null when not relevant.
  /// <paramref name="amdToolShown"/>: the banner already offers AMD's tool for missing AMD drivers (the same tool installs the app too).
  /// </summary>
- public static string AmdSoftwareTip(bool amdGraphics,bool appInstalled,bool amdToolShown){
+ public static string AmdSoftwareTip(bool amdGraphics,bool appInstalled,bool amdToolShown){return AmdSoftwareTip(amdGraphics,appInstalled,amdToolShown,DateTime.MinValue);}
+ /// <param name="driverDate">Date of the AMD graphics driver now installed (shown so the person can see how old it is); MinValue = not known.</param>
+ /// <remarks>Microsoft's servers carry AMD graphics drivers for boards with AMD's own subsystem ID (most mini PCs) much later than amd.com: on 2026-12-02
+ /// the newest such upload was 32.0.21030.2001 of 2025-09-25, while AMD's 26.11.2 was 32.0.32029.2010; the newer uploads there are for Dell, Lenovo and HP
+ /// laptops only. The chipset drivers on Microsoft's servers were as new as AMD's chipset package 8.09.28.1124.</remarks>
+ public static string AmdSoftwareTip(bool amdGraphics,bool appInstalled,bool amdToolShown,DateTime driverDate){
   if(!amdGraphics||appInstalled)return null;
-  return amdToolShown?"같은 AMD 도구로 그래픽 설정 앱(AMD Software)도 함께 설치돼요.":"그래픽 설정 앱(AMD Software)이 필요하면 [AMD Software 받기]를 누르세요(선택 사항). AMD 공식 사이트의 자동 감지 도구가 앱과 최신 그래픽 드라이버를 함께 설치해요.";
+  if(amdToolShown)return "같은 AMD 도구로 최신 그래픽 드라이버와 설정 앱(AMD Software)도 함께 설치돼요.";
+  return (driverDate!=DateTime.MinValue?"지금 그래픽 드라이버는 "+driverDate.ToString("yyyy년 M월")+"판이에요. ":"")
+   +"미니PC용 AMD 그래픽 드라이버는 Microsoft 서버에 AMD 공식보다 늦게 올라와요. 최신 그래픽 드라이버와 설정 앱(AMD Software)이 필요하면 ["+AmdButton+"]를 누르세요(선택 사항). AMD 공식 사이트의 자동 감지 도구가 함께 설치해요.";
+ }
+ public const string AmdButton="AMD 최신 그래픽 받기";
+ /// <summary>Installed date of the AMD Radeon graphics driver (DEVPKEY_Device_DriverDate); MinValue when there is none or it is not known.</summary>
+ public static DateTime AmdGraphicsDriverDate(IEnumerable<Device> devices){
+  var gpu=(devices??new Device[0]).Where(d=>AmdGraphics(new[]{d})&&!TierSearch.NeedsDriver(d)).OrderByDescending(d=>d.InstalledDate).FirstOrDefault();
+  return gpu!=null?gpu.InstalledDate:DateTime.MinValue;
  }
  /// <summary>
  /// Devices Microsoft has no driver for, grouped by the chip maker's own detect-and-install tool, most devices first.
@@ -179,7 +192,9 @@ public static class InstallSafety {
   if(makers.Count!=2||makers[0].Vendor!="AMD"||makers[0].Devices!=3||!makers[0].Page.StartsWith("https://www.amd.com/ko/")||makers[1].Vendor!="Intel"||makers[1].Devices!=1||!makers[0].Sentence.Contains("자동 감지 및 설치")||VendorName(other)!=null||VendorName(acp)!="AMD"||VendorTools(null).Count!=0)throw new Exception("chip maker tools for devices Microsoft has no driver for");
   Device radeon=new Device{Class="Display",HardwareIds=new[]{"PCI\\VEN_1002&DEV_1681&SUBSYS_00311F66&REV_13"}},radeonNoClass=new Device{Class="",HardwareIds=new[]{"PCI\\VEN_1002&DEV_15BF"},CompatibleIds=new[]{"PCI\\VEN_1002&CC_030000"}},hdmi=new Device{Class="MEDIA",HardwareIds=new[]{"PCI\\VEN_1002&DEV_1637"}},intelGpu=new Device{Class="Display",HardwareIds=new[]{"PCI\\VEN_8086&DEV_A7A0"}};
   if(!AmdGraphics(new[]{intelGpu,radeon})||!AmdGraphics(new[]{radeonNoClass})||AmdGraphics(new[]{hdmi,intelGpu})||AmdGraphics(null))throw new Exception("AMD graphics detection");
-  if(AmdSoftwareTip(false,false,false)!=null||AmdSoftwareTip(true,true,false)!=null||!AmdSoftwareTip(true,false,false).Contains("[AMD Software 받기]")||AmdSoftwareTip(true,false,true).Contains("[")||VendorDriverPage(radeon)!=AmdPage)throw new Exception("AMD Software tip");
+  if(AmdSoftwareTip(false,false,false)!=null||AmdSoftwareTip(true,true,false)!=null||!AmdSoftwareTip(true,false,false).Contains("["+AmdButton+"]")||AmdSoftwareTip(true,false,true).Contains("[")||VendorDriverPage(radeon)!=AmdPage)throw new Exception("AMD Software tip");
+  radeon.InstalledDate=new DateTime(2025,9,25);
+  if(!AmdSoftwareTip(true,false,false,AmdGraphicsDriverDate(new[]{hdmi,radeon})).Contains("2025년 9월판")||AmdGraphicsDriverDate(new[]{hdmi,intelGpu})!=DateTime.MinValue)throw new Exception("AMD graphics driver date in the tip");
   Console.WriteLine("PASS install safety: USB-controller/hub detection, external/network location warnings, local staging of USB driver folders with hash check, ignore list, catalog search link");
  }
 }

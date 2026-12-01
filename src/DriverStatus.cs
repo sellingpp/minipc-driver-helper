@@ -70,15 +70,37 @@ public static class DriverStatus {
   }
  }
  /// <summary>Device-aware selection: the auto-install bar is a match through an ID that names this device model (see DriverCatalog.SpecificMatch).</summary>
- public static bool AutoSelect(Device d,MatchKind m,AgeKind a,int candidateRank,bool competing,bool includeNewer){
+ public static bool AutoSelect(Device d,MatchKind m,AgeKind a,int candidateRank,bool competing,bool includeNewer){return AutoSelect(d,m,a,candidateRank,competing,includeNewer,false);}
+ /// <param name="sameDriver">The candidate is a newer version of the driver already installed (see <see cref="SameDriverNewer"/>): selected like the maker's own installer would.</param>
+ public static bool AutoSelect(Device d,MatchKind m,AgeKind a,int candidateRank,bool competing,bool includeNewer,bool sameDriver){
   if(competing||!DriverCatalog.SpecificMatch(candidateRank,d.HardwareIds,d.CompatibleIds))return false;
   switch(m){
    case MatchKind.Missing:return true;
    case MatchKind.Better:return a!=AgeKind.Older;
-   case MatchKind.Same:return includeNewer&&a==AgeKind.Newer;
+   case MatchKind.Same:return (includeNewer||sameDriver)&&a==AgeKind.Newer;
    default:return false;
   }
  }
+ /// <summary>
+ /// A newer version of the same maker's driver than the one installed: same match (checked by the caller), same provider, not Microsoft's own
+ /// driver, newer by date and not lower by version. AMD's, Intel's and Realtek's installers update these without asking, and on the real firebat F1
+ /// (2026-11-30) leaving them as an opt-in kept AMD GPIO on Windows' 2.2.0.71 (AMD: 2.2.0.137) and the 2.5G LAN on the version from an old USB pack.
+ /// A driver of another provider for the same chip stays a choice ("정상 장치도 새 버전으로 업데이트").
+ /// </summary>
+ public static bool SameDriverNewer(Device d,string candidateProvider,string candidateVersion,AgeKind a){return SameDriverNewer(d,candidateProvider,candidateVersion,null,a);}
+ /// <param name="candidateInf">The candidate's INF file name. When the installed driver's own INF name is known (Device.OriginalInf) they must be the same:
+ /// Realtek's USB LAN rtucx22x64.inf and rtu53cx22x64.inf are both "Realtek" but different drivers.</param>
+ public static bool SameDriverNewer(Device d,string candidateProvider,string candidateVersion,string candidateInf,AgeKind a){
+  if(a!=AgeKind.Newer||TierSearch.NeedsDriver(d)||d.Problem!=0)return false;
+  string mine=ProviderKey(d.Provider),theirs=ProviderKey(candidateProvider);
+  if(mine.Length==0||mine!=theirs||mine.StartsWith("MICROSOFT"))return false;
+  string installedInf=d.OriginalInf,offerInf=System.IO.Path.GetFileName((candidateInf??"").Replace('/','\\'));
+  if(!String.IsNullOrEmpty(installedInf)&&offerInf.Length>0&&!String.Equals(installedInf,offerInf,StringComparison.OrdinalIgnoreCase))return false;
+  Version have,offer;if(Version.TryParse(d.Version??"",out have)&&Version.TryParse(candidateVersion??"",out offer)&&offer<have)return false;
+  return true;
+ }
+ /// <summary>"Advanced Micro Devices, Inc." and "Advanced Micro Devices Inc" are the same provider; "AMD" is kept apart (a different INF family).</summary>
+ static string ProviderKey(string provider){var s=new System.Text.StringBuilder();foreach(char c in (provider??"").ToUpperInvariant())if(Char.IsLetterOrDigit(c))s.Append(c);string k=s.ToString();if(k.EndsWith("INC"))k=k.Substring(0,k.Length-3);if(k.EndsWith("CORP"))k=k.Substring(0,k.Length-4);if(k.EndsWith("CORPORATION"))k=k.Substring(0,k.Length-11);return k;}
  public static string Label(MatchKind m,AgeKind a,int candidateRank){
   string text=Label(m,a);
   if(m==MatchKind.Better&&a!=AgeKind.Older&&candidateRank!=Int32.MaxValue&&!DriverCatalog.HardwareIdMatch(candidateRank))text+=" (호환 ID로만 일치 · 직접 선택)";
@@ -127,7 +149,16 @@ public static class DriverStatus {
   // device-aware bar: a missing PCI device whose INF lists PCI\VEN&DEV (a compatible ID) is installed automatically; a class-code match is not
   var lan=new Device{Id="L",Class="",Problem=28,InstalledRank=UnknownRank,HardwareIds=new[]{"PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC&REV_05","PCI\\VEN_10EC&DEV_8125&SUBSYS_012310EC"},CompatibleIds=new[]{"PCI\\VEN_10EC&DEV_8125&REV_05","PCI\\VEN_10EC&DEV_8125","PCI\\VEN_10EC&CC_020000","PCI\\CC_020000"}};
   if(!AutoSelect(lan,MatchKind.Missing,AgeKind.Newer,0xFF2001,false,false)||AutoSelect(lan,MatchKind.Missing,AgeKind.Newer,0xFF2003,false,false)||Label(lan,MatchKind.Missing,AgeKind.Newer,0xFF2003).IndexOf("분류 ID",StringComparison.Ordinal)<0||Label(lan,MatchKind.Missing,AgeKind.Newer,0xFF2001).IndexOf("분류",StringComparison.Ordinal)>=0)throw new Exception("device-specific compatible ID is auto-installed, class code is not");
-  Console.WriteLine("PASS driver status: missing/better/same/worse × newer/current/older, date-before-version, newer opt-in, compatible-ID-only manual, unsigned installed, unknown rank, MatchingDeviceId estimate, reinstall listing, device-specific compatible IDs");
+  // newer version of the same maker's driver (v0.35): automatic; another provider, Microsoft's driver, a lower version or an older date stays opt-in
+  var gpio=new Device{Id="G2",Class="System",Problem=0,InstalledRank=0x00FF0001,Inf="amdgpio2.inf",Provider="Advanced Micro Devices, Inc",Version="2.2.0.71",InstalledDate=new DateTime(2023,5,1),HardwareIds=new[]{"ACPI\\VEN_AMDI&DEV_0030","ACPI\\AMDI0030"},CompatibleIds=new string[0]};
+  var ga=Age(gpio,new DateTime(2026,3,22),"2.2.0.137");
+  if(Match(gpio,0xFF0001)!=MatchKind.Same||ga!=AgeKind.Newer||!SameDriverNewer(gpio,"Advanced Micro Devices, Inc.","2.2.0.137",ga)||!AutoSelect(gpio,MatchKind.Same,ga,0xFF0001,false,false,true)||AutoSelect(gpio,MatchKind.Same,ga,0xFF0001,false,false,false))throw new Exception("same maker newer: automatic");
+  if(SameDriverNewer(gpio,"Contoso","2.2.0.137",ga)||SameDriverNewer(gpio,"Advanced Micro Devices, Inc.","2.2.0.70",ga)||SameDriverNewer(gpio,"Advanced Micro Devices, Inc.","2.2.0.137",AgeKind.Older)||SameDriverNewer(gpio,"AMD","2.2.0.137",ga))throw new Exception("same maker newer: other provider, lower version or older date is not");
+  var inbox=new Device{Id="M",Class="System",Problem=0,InstalledRank=0x00FF0001,Inf="machine.inf",Provider="Microsoft",Version="10.0.26100.1",InstalledDate=d2025,HardwareIds=new[]{"PCI\\VEN_1&DEV_2"},CompatibleIds=new string[0]};
+  if(SameDriverNewer(inbox,"Microsoft","10.0.26100.9",AgeKind.Newer)||SameDriverNewer(missing,"Vendor","9.0",AgeKind.Newer))throw new Exception("same maker newer: not for Microsoft's drivers or devices without a driver");
+  var usbLan=new Device{Id="U",Class="Net",Problem=0,InstalledRank=0x00FF0001,Inf="oem48.inf",OriginalInf="rtucx22x64.inf",Provider="Realtek",Version="11.19.602.2025",InstalledDate=new DateTime(2016,3,30),HardwareIds=new[]{"USB\\VID_0BDA&PID_8153"},CompatibleIds=new string[0]};
+  if(SameDriverNewer(usbLan,"Realtek","1153.22.113.2026","rtu53cx22x64.inf",AgeKind.Newer)||!SameDriverNewer(usbLan,"Realtek","11.20.0.0","rtucx22x64.inf",AgeKind.Newer)||!SameDriverNewer(gpio,"Advanced Micro Devices, Inc.","2.2.0.137","amdgpio2.inf",ga))throw new Exception("same maker newer: the INF name must match when it is known");
+  Console.WriteLine("PASS driver status: missing/better/same/worse × newer/current/older, date-before-version, newer opt-in, same maker's newer version automatic, compatible-ID-only manual, unsigned installed, unknown rank, MatchingDeviceId estimate, reinstall listing, device-specific compatible IDs");
  }
 }
 }
