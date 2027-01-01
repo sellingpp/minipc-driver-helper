@@ -396,12 +396,13 @@ public static class CatalogLive {
   if(Path.GetExtension(path).Equals(".zip",StringComparison.OrdinalIgnoreCase)){using(var zip=ZipFile.OpenRead(path)){var entries=zip.Entries.Where(e=>e.FullName=="devices.json").ToArray();if(entries.Length!=1||entries[0].Length>4*1024*1024)throw new InvalidDataException("장치 목록 ZIP이 아닙니다 (devices.json 없음)");using(var s=entries[0].Open())using(var ms=new MemoryStream()){var buffer=new byte[65536];int n;while((n=s.Read(buffer,0,buffer.Length))>0){ms.Write(buffer,0,n);if(ms.Length>4*1024*1024)throw new InvalidDataException("장치 목록이 너무 큽니다");}bytes=ms.ToArray();}}}
   else bytes=PackageFeed.ReadFile(path,4*1024*1024);
   var report=PackageFeed.Read<DiagnosticReport>(bytes);if(report==null||report.Devices==null||report.Devices.Count==0)throw new InvalidDataException("장치 목록이 비어 있습니다");
-  if(report.Devices.Count>4096||report.Devices.Any(d=>d!=null&&((d.HardwareIds??new string[0]).Concat(d.CompatibleIds??new string[0])).Any(i=>i==null||i.Length>1024)))throw new InvalidDataException("장치 목록 형식이 올바르지 않습니다");
+  if(report.Devices.Count>4096||report.Devices.Any(d=>d!=null&&((d.HardwareIds??new string[0]).Concat(d.CompatibleIds??new string[0])).Concat(new[]{d.MatchingId??"",d.OriginalInf??""}).Any(i=>i==null||i.Length>1024)))throw new InvalidDataException("장치 목록 형식이 올바르지 않습니다");
   return report;
  }
  public static Version ReportWindows(DiagnosticReport r){Version v;return Version.TryParse(r.WindowsVersion??"",out v)?v:new Version(10,0,19045);}
  public static List<Device> ReportDevices(DiagnosticReport r){
-  return r.Devices.Where(x=>x!=null&&x.HardwareIds!=null&&x.HardwareIds.Length>0).Select(x=>new Device{Id="LIST\\"+x.Number,Name="",Class=x.Class??"",Problem=x.ProblemCode,Inf=x.DriverInf??"",Provider=x.DriverProvider??"",Version=x.DriverVersion??"",HardwareIds=x.HardwareIds,CompatibleIds=x.CompatibleIds??new string[0]}).ToList();
+  Func<string,DateTime> date=s=>{DateTime t;return DateTime.TryParseExact(s??"","yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out t)?t:DateTime.MinValue;};
+  return r.Devices.Where(x=>x!=null&&x.HardwareIds!=null&&x.HardwareIds.Length>0).Select(x=>new Device{Id="LIST\\"+x.Number,Name="",Class=x.Class??"",Problem=x.ProblemCode,Inf=x.DriverInf??"",Provider=x.DriverProvider??"",Version=x.DriverVersion??"",HardwareIds=x.HardwareIds,CompatibleIds=x.CompatibleIds??new string[0],InstalledDate=date(x.DriverDate),OriginalInf=x.OriginalInf,MatchingId=x.MatchingId,InstalledRank=x.DriverRank??-1}).ToList();
  }
  static string Safe(string s,int max){string t=new string((s??"").Where(c=>!Path.GetInvalidFileNameChars().Contains(c)).ToArray()).Trim();if(t.Length==0)t="PC";return t.Length>max?t.Substring(0,max).Trim():t;}
  /// <summary>

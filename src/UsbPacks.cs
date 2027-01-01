@@ -30,7 +30,7 @@ namespace SellingPoint {
  [DataMember] public bool Incomplete;
 }
 [DataContract] public sealed class TargetDeviceEntry {[DataMember] public string Core,Class,Label;[DataMember] public string[] HardwareIds,CompatibleIds;}
-[DataContract] public sealed class TargetModelEntry {[DataMember] public string Model;[DataMember] public List<TargetDeviceEntry> Devices;}
+[DataContract] public sealed class TargetModelEntry {[DataMember] public string Model;/* the firmware of this model has no name: recognised by its chips only */[DataMember] public bool Unnamed;/* part of the CPU name when another model has the same board and chips ("5625U") */[DataMember] public string Processor;[DataMember] public List<TargetDeviceEntry> Devices;}
 [DataContract] public sealed class TargetList {[DataMember] public int Schema;[DataMember] public List<TargetModelEntry> Models;[DataMember] public List<TargetDeviceEntry> Devices;}
 public sealed class UsbRequest {public string File;public DiagnosticReport Report;public string Label;public DateTime Saved;public int Needed;}
 public sealed class PackResult {public string Folder;public int Packages,Folders;public long Bytes;public List<string> Missing=new List<string>(),Failed=new List<string>();public string ProgramCopy;}
@@ -69,15 +69,17 @@ public static class UsbPacks {
  public static string Size(long bytes){return bytes>=1L<<30?(bytes/1073741824.0).ToString("F1")+"GB":Math.Max(1,bytes>>20)+"MB";}
 
  // ---------- requests from PCs without internet ----------
- /// <summary>Save this PC's device list on the drive so a PC with internet can fetch exactly its drivers. Overwrites today's earlier request of the same PC.</summary>
- public static string SaveRequest(DiagnosticReport report,string drive){
+ /// <summary>Save this PC's device list on the drive so a PC with internet can fetch exactly its drivers. Overwrites today's earlier request of the same PC.
+ /// PCs without a model name are all called "PC": with <paramref name="own"/> (is this file from this PC?) another PC's list of the same day is kept.</summary>
+ public static string SaveRequest(DiagnosticReport report,string drive,Func<string,bool> own=null){
   string dir=Path.Combine(Root(drive),Requests);Directory.CreateDirectory(dir);WriteRootReadme(drive);
   string label=Label(report);string path=Path.Combine(dir,Safe(label,40)+"-"+DateTime.Now.ToString("yyyyMMdd")+".zip");
-  Diagnostics.Save(path,report,"");return path;
+  if(own!=null&&File.Exists(path)&&!own(path))path=Path.Combine(dir,Safe(label,40)+"-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".zip");
+  Diagnostics.Save(path,report,null);return path;
  }
  public static string Label(DiagnosticReport r){
   if(r==null)return "PC";if(!String.IsNullOrWhiteSpace(r.RegisteredModel))return r.RegisteredModel;
-  string m=(r.Model??"").Trim(),maker=(r.Manufacturer??"").Trim();if(m.Length==0||m=="확인 불가")return maker.Length>0?maker+" PC":"PC";
+  string m=(r.Model??"").Trim(),maker=(r.Manufacturer??"").Trim();if(m.Length==0||m=="확인 불가"){string cpu=Diagnostics.ShortProcessor(r.Processor);return (maker.Length>0?maker+" PC":"PC")+(cpu.Length>0?" ("+cpu+")":"");}
   return maker.Length>0&&m.IndexOf(maker,StringComparison.OrdinalIgnoreCase)<0&&maker.Length<=16?maker+" "+m:m;
  }
  /// <summary>Open requests on the given drive roots (a request is closed when its pack was made: the file then moves into the pack).</summary>
@@ -169,18 +171,26 @@ public static class UsbPacks {
  /// <summary>
  /// Registered model this PC most likely is: the share of the model's target devices (database\model-targets.json) present on this PC by
  /// their device-specific IDs. At least 80% and at least 5 devices present; the best model wins. Null when none fits.
+ /// A model whose firmware has no name (Unnamed) is only offered to a PC without a name (<paramref name="named"/> = false), and every one of its chips
+ /// must be there with the same board ID: another maker's PC with the same CPU must not get its name. Devices that only appear once a driver is
+ /// installed (under the audio co-processor or an audio controller) are left out of that.
+ /// A model with a Processor (firebat R3 and R3 Lite: same board, same firmware name) needs that CPU, unless the CPU is not known.
  /// </summary>
- public static string DetectModel(string app,IEnumerable<Device> inventory){
+ public static string DetectModel(string app,IEnumerable<Device> inventory,bool named=false,string processor=""){
   try{
    var t=LoadTargets(Path.Combine(app,"database","model-targets.json"));if(t==null||t.Models==null)return null;
    var present=new HashSet<string>(inventory.SelectMany(d=>(d.HardwareIds??new string[0]).Select(StripRev)),StringComparer.OrdinalIgnoreCase);
    string best=null;double bestScore=0;
    foreach(var m in t.Models){if(m.Devices==null||m.Devices.Count<5)continue;
+    if(!String.IsNullOrEmpty(m.Processor)&&!String.IsNullOrEmpty(processor)&&processor.IndexOf(m.Processor,StringComparison.OrdinalIgnoreCase)<0)continue;
+    if(m.Unnamed&&(named||!m.Devices.Where(d=>!LateDevice(d)).All(d=>BoardIds(d).Any(present.Contains))))continue;
     int hit=m.Devices.Count(d=>(d.HardwareIds??new string[0]).Select(StripRev).Any(present.Contains));double score=(double)hit/m.Devices.Count;
     if(hit>=5&&score>=0.8&&(score>bestScore||(score==bestScore&&best!=null&&m.Devices.Count>t.Models.First(x=>x.Model==best).Devices.Count))){best=m.Model;bestScore=score;}}
    return best;
   }catch{return null;}
  }
+ static bool LateDevice(TargetDeviceEntry d){return new[]{"ACP\\","HDAUDIO\\","INTELAUDIO\\"}.Any(b=>(d.Core??"").StartsWith(b,StringComparison.OrdinalIgnoreCase));}
+ static IEnumerable<string> BoardIds(TargetDeviceEntry d){var all=(d.HardwareIds??new string[0]).Select(StripRev).ToList();var board=all.Where(h=>h.Contains("&SUBSYS_")).ToList();return board.Count>0?board:all;}
  static string StripRev(string id){return System.Text.RegularExpressions.Regex.Replace(DriverCatalog.Normalize(id),@"&REV_[0-9A-F]+$","");}
 
  // ---------- building ----------

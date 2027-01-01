@@ -68,12 +68,14 @@ public static class SystemTools {
    try{using(var q=new ManagementObjectSearcher("SELECT Manufacturer, Product FROM Win32_BaseBoard"))using(var rows=q.Get())foreach(ManagementObject row in rows)using(row){string m=Convert.ToString(row["Manufacturer"]),p=Convert.ToString(row["Product"]);if(Diagnostics.PlaceholderName(maker)&&!Diagnostics.PlaceholderName(m))maker=m;if(Diagnostics.PlaceholderName(model)&&!Diagnostics.PlaceholderName(p))model=p;break;}}catch{}
   return new KeyValuePair<string,string>(Diagnostics.PlaceholderName(maker)?"":Diagnostics.Redact(maker,"","",""),Diagnostics.PlaceholderName(model)?"":Diagnostics.Redact(model,"","",""));
  }
+ /// <summary>CPU name as Windows shows it ("AMD Ryzen 5 5625U with Radeon Graphics"); "" when unknown.</summary>
+ public static string ProcessorName(){try{return Diagnostics.Redact(Convert.ToString(Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0","ProcessorNameString",""))??"","","","").Trim();}catch{return "";}}
  /// <summary>Device list of this PC (hardware IDs, problem codes, installed driver, Windows version, maker/model). No user or network data.</summary>
  public static DiagnosticReport CollectReport(string registeredModel,List<Device> devices){
   var r=new DiagnosticReport{RegisteredModel=registeredModel,CreatedUtc=DateTime.UtcNow.ToString("o"),Architecture=Environment.Is64BitOperatingSystem?"x64":"x86",PackageDbSha256=PackageTrust.ManifestSha256};
   try{r.WindowsVersion=Backend.OsVersion().ToString();}catch{r.WindowsVersion="확인 불가";}
-  var mm=MakerModel();r.Manufacturer=mm.Key;r.Model=mm.Value.Length>0?mm.Value:"확인 불가";
-  int n=0;foreach(var d in devices??Backend.Scan())r.Devices.Add(new DiagnosticDevice{Number=++n,ProblemCode=d.Problem,Class=d.Class,DriverVersion=d.Version,DriverInf=Path.GetFileName(d.Inf??""),DriverProvider=d.Provider,HardwareIds=Diagnostics.SafeIds(d.HardwareIds),CompatibleIds=Diagnostics.SafeIds(d.CompatibleIds)});
+  var mm=MakerModel();r.Manufacturer=mm.Key;r.Processor=ProcessorName();r.Model=mm.Value.Length>0?mm.Value:"확인 불가";
+  int n=0;foreach(var d in devices??Backend.Scan())r.Devices.Add(new DiagnosticDevice{Number=++n,ProblemCode=d.Problem,Class=d.Class,DriverVersion=d.Version,DriverInf=Path.GetFileName(d.Inf??""),DriverProvider=d.Provider,HardwareIds=Diagnostics.SafeIds(d.HardwareIds),CompatibleIds=Diagnostics.SafeIds(d.CompatibleIds),DriverDate=d.InstalledDate==DateTime.MinValue?null:d.InstalledDate.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture),OriginalInf=String.IsNullOrEmpty(d.OriginalInf)?null:Path.GetFileName(d.OriginalInf),MatchingId=Diagnostics.SafeMatch(d.MatchingId),DriverRank=d.InstalledRank>=0?(int?)d.InstalledRank:null});
   return r;
  }
  public static string WindowsName(Version v){if(v==null)return "Windows";int b=v.Build;string name=b>=22000?"Windows 11":"Windows 10";string rel=b>=28000?"26H1":b>=26200?"25H2":b>=26100?"24H2":b>=22631?"23H2":b>=22621?"22H2":b>=22000?"21H2":b>=19045?"22H2":b>=19044?"21H2":b>=19041?"2004":"";return name+(rel.Length>0?" "+rel:"")+" ("+b+")";}

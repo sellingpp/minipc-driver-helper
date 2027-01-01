@@ -135,22 +135,14 @@ public sealed partial class MainForm {
  /// <summary>Maintainer only (password): everything about this run without redaction — all devices with their full IDs, the plan with every
  /// candidate, this PC's display/Windows facts, the program's logs and the tail of Windows' own device-install log — saved as a ZIP on this PC.</summary>
  async Task SaveMaintainerZip(){
-  string typed=null;
-  using(var ask=new Form{Text="제작자 점검 자료",Width=420,Height=190,StartPosition=FormStartPosition.CenterParent,Font=Font,FormBorderStyle=FormBorderStyle.FixedDialog,MinimizeBox=false,MaximizeBox=false}){
-   var label=new Label{Text="제작자 비밀번호를 입력하세요.",Dock=DockStyle.Top,Height=44,Padding=new Padding(8)};
-   var box=new TextBox{Dock=DockStyle.Top,UseSystemPasswordChar=true,MaxLength=64};
-   var bar=new FlowLayoutPanel{Dock=DockStyle.Bottom,Height=44,FlowDirection=FlowDirection.RightToLeft};var ok=new Button{Text="확인",DialogResult=DialogResult.OK,AutoSize=true};var cancel=new Button{Text="취소",DialogResult=DialogResult.Cancel,AutoSize=true};bar.Controls.Add(ok);bar.Controls.Add(cancel);
-   ask.Controls.Add(box);ask.Controls.Add(label);ask.Controls.Add(bar);ask.AcceptButton=ok;ask.CancelButton=cancel;
-   FitDpi(ask,this);if(ask.ShowDialog(this)!=DialogResult.OK)return;typed=box.Text;
-  }
-  if(!Diagnostics.MaintainerKey(typed)){MessageBox.Show(this,"비밀번호가 맞지 않아요.","제작자 점검 자료",MessageBoxButtons.OK,MessageBoxIcon.Information);return;}
+  string name=AskPcName("제작자 점검 자료","이 미니PC의 이름을 적어 주세요. 파일 이름과 자료 안에 들어가요.\n(예: 젠머신 H155)",true);if(name==null)return;
   string path;
-  using(var dialog=new SaveFileDialog{Filter="ZIP|*.zip",FileName="SellingPoint-제작자점검-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".zip",DefaultExt="zip",AddExtension=true,OverwritePrompt=true}){if(dialog.ShowDialog(this)!=DialogResult.OK)return;path=dialog.FileName;}
+  using(var dialog=new SaveFileDialog{Filter="ZIP|*.zip",FileName="SellingPoint-제작자점검-"+name.Replace(" ","-")+"-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".zip",DefaultExt="zip",AddExtension=true,OverwritePrompt=true}){if(dialog.ShowDialog(this)!=DialogResult.OK)return;path=dialog.FileName;}
   var inv=result!=null?result.Inventory:null;var items=result!=null?result.Items:new List<PlanItem>();
   // Facts that need the window are read here, on the UI thread.
   var facts=new StringBuilder();float dpi;using(var g=CreateGraphics())dpi=g.DpiX;
   facts.AppendLine("프로그램 버전: "+Diagnostics.AppVersionText).AppendLine("저장 시각: "+DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")+" ("+TimeZoneInfo.Local.Id+")");
-  facts.AppendLine("PC: "+pcName).AppendLine("인식한 등록 모델: "+(detectedModel??"(없음)")).AppendLine("Windows: "+Environment.OSVersion.VersionString+(result!=null&&result.Os!=null?" / 검색 기준 "+result.Os:""));
+  facts.AppendLine("미니PC 이름(직접 적음): "+name).AppendLine("PC: "+pcName).AppendLine("CPU: "+SystemTools.ProcessorName()).AppendLine("인식한 등록 모델: "+(detectedModel??"(없음)")).AppendLine("Windows: "+Environment.OSVersion.VersionString+(result!=null&&result.Os!=null?" / 검색 기준 "+result.Os:""));
   facts.AppendLine("화면: "+Screen.FromControl(this).Bounds.Width+"x"+Screen.FromControl(this).Bounds.Height+" · 글자 크기 "+(int)Math.Round(dpi/96f*100)+"% · 창 "+Width+"x"+Height).AppendLine("언어: "+System.Globalization.CultureInfo.CurrentUICulture.Name);
   facts.AppendLine("프로그램 폴더: "+app).AppendLine("DB 해시: "+PackageTrust.ManifestSha256);
   if(result!=null)facts.AppendLine("검색: 인터넷 "+(result.Online?"연결됨":"없음")+" · 카탈로그 실패 "+result.CatalogFailed+" · Windows Update 실패 "+result.OnlineFailed+" · DB "+result.DbSummary+(result.DbError!=null?" · DB 오류 "+result.DbError:"")+" · 드라이버 필요 "+result.Missing+" · 숨긴 장치 "+result.Ignored);

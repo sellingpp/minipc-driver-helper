@@ -31,7 +31,7 @@ public sealed partial class MainForm:Form {
  bool optRestore=true,optBackup=true,optNewer=false;DateTime lastBackupUtc=DateTime.MinValue;
  /// <summary>Devices the person unchecked: later rounds of the same run keep them unchecked.</summary>
  readonly HashSet<string> userOff=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
- string savedRequest;bool requestTried;string detectedModel;string pcName="";bool rebootPending;
+ string savedRequest;bool requestTried;string detectedModel;string pcName="";bool pcModelKnown;string typedName="";bool rebootPending;
  internal AutoOptions StartAuto;public int AutoExitCode;
 
  // ---------- controls ----------
@@ -109,8 +109,9 @@ public sealed partial class MainForm:Form {
   Size min=f.MinimumSize;if(min.Width>area.Width||min.Height>area.Height)f.MinimumSize=new Size(Math.Min(min.Width,area.Width),Math.Min(min.Height,area.Height));
   if(f.Width>area.Width)f.Width=area.Width;if(f.Height>area.Height)f.Height=area.Height;
  }
- /// <summary>Long texts wrap at the window width.</summary>
- void FitText(){int w=Math.Max(300,(layout.ClientSize.Width>0?layout.ClientSize.Width:Width)-layout.Padding.Horizontal-56);statusSmall.MaximumSize=new Size(w,0);bannerText.MaximumSize=new Size(w-8,0);pcLine.MaximumSize=new Size(w,0);footer.MaximumSize=new Size(w,0);}
+ /// <summary>Long texts wrap at the window width.
+ /// The 56 is the cards' inner space at 100%; it grows with the text size like the cards' padding (36 at 100%) does.</summary>
+ void FitText(){int w=Math.Max(300,(layout.ClientSize.Width>0?layout.ClientSize.Width:Width)-layout.Padding.Horizontal-Math.Max(56,card.Padding.Horizontal*56/36));statusSmall.MaximumSize=new Size(w,0);bannerText.MaximumSize=new Size(w-8,0);pcLine.MaximumSize=new Size(w,0);footer.MaximumSize=new Size(w,0);}
  /// <summary>Auto-sized buttons follow their text (already larger at 125–175%) and their scaled padding. Without this the scaling multiplies
  /// the whole button a second time and the buttons come out far too wide and tall.</summary>
  static void TightButtons(Control c){var b=c as Button;if(b!=null&&b.AutoSize)b.AutoSizeMode=AutoSizeMode.GrowAndShrink;foreach(Control k in c.Controls)TightButtons(k);}
@@ -149,7 +150,7 @@ public sealed partial class MainForm:Form {
  void SetPhase(string text){Ui(()=>{statusSmall.Text=text;});Log("· "+text);}
  void SetStatus(string big,string small){Ui(()=>{statusBig.Text=big;statusSmall.Text=small??"";});}
  void ShowBanner(Color back,Color ink,string text,params Button[] buttons){
-  Ui(()=>{banner.BackColor=back;bannerText.ForeColor=ink;bannerText.Text=text;bannerButtons.Controls.Clear();foreach(var b in buttons){b.Enabled=Idle;bannerButtons.Controls.Add(b);}bannerButtons.Visible=buttons.Length>0;banner.Visible=true;});
+  Ui(()=>{FitText();banner.BackColor=back;bannerText.ForeColor=ink;bannerText.Text=text;bannerButtons.Controls.Clear();foreach(var b in buttons){b.Enabled=Idle;bannerButtons.Controls.Add(b);}bannerButtons.Visible=buttons.Length>0;banner.Visible=true;});
  }
  void HideBanner(){Ui(()=>{banner.Visible=false;});}
  /// <summary>Yes/No question (Ask) and plain message (Inform) of the main flow. Replaceable for the UI demo on the build host.</summary>
@@ -192,7 +193,7 @@ public sealed partial class MainForm:Form {
   var area=Screen.FromControl(this).WorkingArea;Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));Location=new Point(area.Left+(area.Width-Width)/2,area.Top+(area.Height-Height)/2);
   if(StartAuto!=null&&StartAuto.AcceptTerms&&!NoticeAccepted())AcceptNoticeForUnattended();
   if(!ShowFirstRunNotice()){if(StartAuto!=null)AutoExitCode=AutoOptions.ExitCode(0,0,false,true);Close();return;}
-  await Task.Run(()=>{try{var mm=SystemTools.MakerModel();pcName=(mm.Key+" "+mm.Value).Trim();}catch{}});
+  await Task.Run(()=>{try{var mm=SystemTools.MakerModel();pcName=(mm.Key+" "+mm.Value).Trim();pcModelKnown=mm.Value.Length>0;}catch{}});
   if(StartAuto!=null){await RunCommandLineAuto(StartAuto);return;}
   await Search();
  }
@@ -212,7 +213,7 @@ public sealed partial class MainForm:Form {
    return false;
   }
   result=found;rows=found.Items;foreach(var i in rows)if(userOff.Contains(i.Device.Id))i.Selected=false;
-  if(detectedModel==null)detectedModel=UsbPacks.DetectModel(app,found.Inventory)??"";
+  if(detectedModel==null)detectedModel=UsbPacks.DetectModel(app,found.Inventory,pcModelKnown,SystemTools.ProcessorName())??"";
   Render();AfterSearch();ArmNetTimer();if(installButton.Enabled)installButton.Focus();return true;
  }
  void Render(){
@@ -331,7 +332,7 @@ public sealed partial class MainForm:Form {
  /// tethering, another PC with this USB). The device list is saved on the USB stick once, for a PC with internet.
  /// </summary>
  void OfflineHelp(bool partial){
-  if(!requestTried&&result!=null&&result.Missing>0){requestTried=true;try{var drive=UsbPacks.RequestDrive(app);if(drive!=null){var report=SystemTools.CollectReport(String.IsNullOrEmpty(detectedModel)?null:detectedModel,result.Inventory);savedRequest=UsbPacks.SaveRequest(report,drive.Root);RememberOwnRequest(savedRequest);Log("장치 목록을 USB에 저장: "+savedRequest);}}catch(Exception ex){Log("장치 목록 저장 실패: "+ex.Message);}}
+  if(!requestTried&&result!=null&&result.Missing>0){requestTried=true;try{var drive=UsbPacks.RequestDrive(app);if(drive!=null){var report=SystemTools.CollectReport(String.IsNullOrEmpty(detectedModel)?null:detectedModel,result.Inventory);savedRequest=UsbPacks.SaveRequest(report,drive.Root,OwnRequest);RememberOwnRequest(savedRequest);Log("장치 목록을 USB에 저장: "+savedRequest);}}catch(Exception ex){Log("장치 목록 저장 실패: "+ex.Message);}}
   var inv=result!=null?result.Inventory:new List<Device>();
   bool netDriverMissing=result!=null&&result.MissingNetwork>0&&!result.LocalNetworkCandidate,wifi=TierSearch.WorkingWifiAdapter(inv),wired=TierSearch.WorkingWiredAdapter(inv);
   Func<string,bool> missingKind=cc=>inv.Any(d=>TierSearch.NeedsDriver(d)&&TierSearch.IsNetworkDevice(d)&&(d.HardwareIds??new string[0]).Any(h=>h.IndexOf(cc,StringComparison.OrdinalIgnoreCase)>=0));
@@ -354,6 +355,7 @@ public sealed partial class MainForm:Form {
   if(wifi)buttons.Add(BannerButton("와이파이 연결",Connectivity.OpenWifiList,true));
   buttons.Add(BannerButton("연결했어요 · 다시 검색",()=>Fire(()=>Search()),!wifi));
   if(savedRequest==null)buttons.Add(BannerButton("이 PC 장치 목록 저장",()=>Fire(()=>SaveDeviceList())));
+  else if(NoModelName&&typedName.Length==0)buttons.Add(BannerButton("저장한 목록에 PC 이름 적기",()=>Fire(()=>SaveDeviceList())));
   ShowBanner(WarnBack,WarnInk,text.ToString(),buttons.ToArray());
  }
  void ArmNetTimer(){if(result!=null&&!result.Online&&StartAuto==null)netTimer.Start();else netTimer.Stop();}
@@ -381,15 +383,43 @@ public sealed partial class MainForm:Form {
    if(!File.Exists(OwnRequestsFile))return false;string hash=DriverCatalog.Fingerprint(file);return File.ReadAllLines(OwnRequestsFile).Any(l=>l.Trim()==hash);}
   catch{return false;}
  }
+ /// <summary>The firmware has no model name and the PC is not a registered model: a saved list would only be called "PC".</summary>
+ bool NoModelName{get{return String.IsNullOrEmpty(detectedModel)&&!pcModelKnown;}}
+ /// <summary>Ask for this PC's name (goes into the file name and the saved data). With <paramref name="maintainer"/> the name is required and the
+ /// maintainer's password is asked in the same window. Null = cancelled, "" = left empty (only when not required).</summary>
+ string AskPcName(string title,string note,bool maintainer){
+  string start=typedName.Length>0?typedName:!String.IsNullOrEmpty(detectedModel)?detectedModel:pcModelKnown?pcName:"";
+  start=new string(start.Where(c=>!Path.GetInvalidFileNameChars().Contains(c)).ToArray()).Trim();
+  using(var ask=new Form{Text=title,Width=460,Height=maintainer?270:226,StartPosition=FormStartPosition.CenterParent,Font=Font,FormBorderStyle=FormBorderStyle.FixedDialog,MinimizeBox=false,MaximizeBox=false}){
+   var label=new Label{Text=note,Dock=DockStyle.Top,Height=maintainer?60:84,Padding=new Padding(8)};var name=new TextBox{Name="pcName",Dock=DockStyle.Top,MaxLength=80,Text=start,TabIndex=0};
+   var keyLabel=new Label{Text="제작자 비밀번호",Dock=DockStyle.Top,Height=40,Padding=new Padding(8,12,8,4)};var key=new TextBox{Name="key",Dock=DockStyle.Top,UseSystemPasswordChar=true,MaxLength=64,TabIndex=1};
+   var bar=new FlowLayoutPanel{Dock=DockStyle.Bottom,Height=44,FlowDirection=FlowDirection.RightToLeft,TabIndex=2};var ok=new Button{Text="확인",AutoSize=true};var cancel=new Button{Text="취소",DialogResult=DialogResult.Cancel,AutoSize=true};bar.Controls.Add(ok);bar.Controls.Add(cancel);
+   ok.Click+=(s,e)=>{
+    string typed=name.Text.Trim();
+    if(maintainer&&typed.Length==0){MessageBox.Show(ask,"미니PC 이름을 적어 주세요.",title,MessageBoxButtons.OK,MessageBoxIcon.Information);name.Focus();return;}
+    if(typed.Length>0&&!MiniPcProfiles.ValidName(typed)){MessageBox.Show(ask,"이 이름은 쓸 수 없어요. \\ / : * ? \" < > | 는 빼고 적어 주세요.",title,MessageBoxButtons.OK,MessageBoxIcon.Information);name.Focus();return;}
+    if(maintainer&&!Diagnostics.MaintainerKey(key.Text)){MessageBox.Show(ask,"비밀번호가 맞지 않아요.",title,MessageBoxButtons.OK,MessageBoxIcon.Information);key.SelectAll();key.Focus();return;}
+    ask.DialogResult=DialogResult.OK;
+   };
+   if(maintainer){ask.Controls.Add(key);ask.Controls.Add(keyLabel);}ask.Controls.Add(name);ask.Controls.Add(label);ask.Controls.Add(bar);ask.AcceptButton=ok;ask.CancelButton=cancel;
+   ask.Shown+=(s,e)=>{if(maintainer&&name.TextLength>0)key.Focus();else name.Focus();};
+   FitDpi(ask,this);if(ask.ShowDialog(this)!=DialogResult.OK)return null;typedName=name.Text.Trim();return typedName;
+  }
+ }
  async Task SaveDeviceList(){
   var drive=UsbPacks.RequestDrive(app);
   if(drive==null){var other=UsbPacks.DefaultDrive(app);
    if(other==null||!Ask("USB 메모리를 찾지 못했어요.\n대신 "+other.Root+" 드라이브에 저장할까요? (외장 SSD·외장 하드라면 '예')","장치 목록 저장",false)){Inform("USB를 꽂은 뒤 다시 눌러 주세요. 이 PC의 장치 목록을 담아 갈 USB가 필요해요.","장치 목록 저장");return;}
    drive=other;}
-  string path=null;var inv=result!=null?result.Inventory:null;
-  await Work("장치 목록 저장",false,async token=>{path=await Task.Run(()=>UsbPacks.SaveRequest(SystemTools.CollectReport(String.IsNullOrEmpty(detectedModel)?null:detectedModel,inv),drive.Root));});
-  if(path==null)return;savedRequest=path;requestTried=true;RememberOwnRequest(path);
-  Inform("저장했어요: "+path+"\n\n인터넷 되는 PC에 이 USB를 꽂고 이 프로그램을 실행하면, 이 PC에 필요한 드라이버를 받아 USB에 담아 줘요.\n저장한 것은 장치 종류와 드라이버 정보뿐이에요(사용자 이름·파일·네트워크 정보 없음).","장치 목록 저장");
+  string cpu=NoModelName?Diagnostics.ShortProcessor(SystemTools.ProcessorName()):"";
+  if(NoModelName&&AskPcName("장치 목록 저장","이 PC의 이름을 읽지 못했어요"+(cpu.Length>0?" (CPU "+cpu+")":"")+". 나중에 알아볼 수 있게 제조사와 모델 이름을 적어 주세요. (비워 두면 CPU 이름으로 저장해요)",false)==null)return;
+  string path=null,earlier=savedRequest;var inv=result!=null?result.Inventory:null;
+  await Work("장치 목록 저장",false,async token=>{path=await Task.Run(()=>{var report=SystemTools.CollectReport(String.IsNullOrEmpty(detectedModel)?null:detectedModel,inv);if(NoModelName&&typedName.Length>0)report.Model=typedName;return UsbPacks.SaveRequest(report,drive.Root,OwnRequest);});});
+  if(path==null)return;
+  // The nameless list this run saved by itself a moment ago is the same list: keep only the one with the name.
+  if(earlier!=null&&!String.Equals(earlier,path,StringComparison.OrdinalIgnoreCase))try{File.Delete(earlier);Log("이름을 적은 목록으로 바꿈: "+earlier);}catch(Exception ex){Log("먼저 저장한 목록 정리 실패: "+ex.Message);}
+  savedRequest=path;requestTried=true;RememberOwnRequest(path);
+  Inform("저장했어요: "+path+"\n\n인터넷 되는 PC에 이 USB를 꽂고 이 프로그램을 실행하면, 이 PC에 필요한 드라이버를 받아 USB에 담아 줘요.\n저장한 것은 CPU 이름, 장치 종류와 드라이버 정보뿐이에요(사용자 이름·파일·네트워크 정보 없음).","장치 목록 저장");
   if(result!=null&&!result.Online)OfflineHelp(SelectedCount>0);
  }
 }

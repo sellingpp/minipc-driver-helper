@@ -4,14 +4,18 @@ namespace SellingPoint {
  [DataMember] public int Number,ProblemCode;
  [DataMember] public string Class,DriverVersion,DriverInf,DriverProvider;
  [DataMember] public string[] HardwareIds,CompatibleIds;
+ /// <summary>v0.36: how Windows chose the installed driver (date "yyyy-MM-dd", the driver's own INF name, the chip ID it matched, rank). Null in older files.
+ /// The INF name also tells which driver a device uses whose own ID is left out (software devices).</summary>
+ [DataMember] public string DriverDate,OriginalInf,MatchingId;
+ [DataMember] public int? DriverRank;
 }
 [DataContract] public class DiagnosticReport {
  [DataMember] public int Schema=1;
- [DataMember] public string AppVersion=Diagnostics.AppVersionText,CreatedUtc,WindowsVersion,Architecture,Manufacturer,Model,RegisteredModel,PackageDbSha256;
+ [DataMember] public string AppVersion=Diagnostics.AppVersionText,CreatedUtc,WindowsVersion,Architecture,Manufacturer,Model,Processor,RegisteredModel,PackageDbSha256;
  [DataMember] public List<DiagnosticDevice> Devices=new List<DiagnosticDevice>();
 }
 public static class Diagnostics {
- public const string AppVersionText="0.35";
+ public const string AppVersionText="0.36";
  /// <summary>Firmware placeholder instead of a real maker/model ("To be filled by O.E.M.", "Default string", "System manufacturer", ODM "Vendor"/"Quanta" …): use the mainboard's name instead.</summary>
  public static bool PlaceholderName(string value){string v=(value??"").Trim();return v.Length==0||System.Text.RegularExpressions.Regex.IsMatch(v,@"to be filled|default string|system (manufacturer|product name)|^o\.?e\.?m\.?$|^none$|not applicable|vendor|quanta|unknown|^x+$|^0+$",System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);}
  public static string SafeId(string value){
@@ -22,6 +26,14 @@ public static class Diagnostics {
   // and out of the device lists saved to USB — the firebat F1's two ACP audio devices never reached the driver DB for that reason.
   if(Regex.IsMatch(s,@"^(PCI\\VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{2}|CC_[0-9A-F]{4,6}))*|(?:USB|HID)\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}(?:&(?:REV_[0-9A-F]{4}|MI_[0-9A-F]{2}|COL[0-9A-F]{2}))*|HDAUDIO\\FUNC_[0-9A-F]{2}&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{4}))*|ACPI\\(?:[A-Z]{3}[0-9A-F]{4}|[A-Z]{4}[0-9A-F]{4}|VEN_[A-Z0-9]{3,4}&DEV_[A-Z0-9]{4})|ACP\\DEVTYPE_[0-9A-F]{4}&DEVREV_[0-9A-F]{4}&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{2}))*|INTELAUDIO\\(?:FUNC_[0-9A-F]{2}|CTLR_DEV_[0-9A-F]{4}|DSP_CTLR_DEV_[0-9A-F]{4})&VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&(?:SUBSYS_[0-9A-F]{8}|REV_[0-9A-F]{4}))*)$"))return s;
   return null;
+ }
+ /// <summary>The ID a driver was matched by: a model-level ID, or a bare class code ("PCI\CC_0300", "USB\CLASS_E0&SUBCLASS_01&PROT_01", "HDAUDIO\FUNC_01"). Anything else is left out.</summary>
+ public static string SafeMatch(string id){string s=SafeId(id);if(s!=null)return s;s=(id??"").Trim().ToUpperInvariant();return Regex.IsMatch(s,@"^(PCI\\CC_[0-9A-F]{4,6}|USB\\CLASS_[0-9A-F]{2}(?:&SUBCLASS_[0-9A-F]{2})?(?:&PROT_[0-9A-F]{2})?|HDAUDIO\\FUNC_[0-9A-F]{2})$")?s:null;}
+ /// <summary>The part people know a CPU by: "Core Ultra 7 155H", "Ryzen 5 5625U", "N150".</summary>
+ public static string ShortProcessor(string name){
+  string s=Regex.Replace(name??"",@"\((?:R|TM|C)\)|®|™"," ",RegexOptions.IgnoreCase);
+  s=Regex.Replace(s,@"\s*@.*$|\s+(?:with|w/)\s.*$|\b\d+(?:st|nd|rd|th) Gen\b|\b(?:Intel|AMD|CPU|Processor|Genuine)\b|\b\w+-Core\b"," ",RegexOptions.IgnoreCase);
+  s=Regex.Replace(s,@"\s+"," ").Trim();return s.Length>32?s.Substring(0,32).Trim():s;
  }
  public static string[] SafeIds(string[] ids){return (ids??new string[0]).Select(SafeId).Where(x=>x!=null).Distinct().ToArray();}
  static readonly string[] ExternalClasses={"","HIDClass","Keyboard","Mouse","DiskDrive","SCSIAdapter","WPD","Printer","USB","USBDevice","Volume","CDROM"};
@@ -50,8 +62,8 @@ public static class Diagnostics {
   string temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
   try{using(var z=ZipFile.Open(temp,ZipArchiveMode.Create)){
    Write(z,"devices.json",Json(report));
-   if(!String.IsNullOrEmpty(report.RegisteredModel)){var profile=new MiniPcProfile{Model=report.RegisteredModel,HardwareIds=ModelIds(report.Devices)};if(profile.HardwareIds.Length>0){profile.Validate();Write(z,"mini-pc-profile.json",Encoding.UTF8.GetString(PackageFeed.Write(profile)));}}Write(z,"session-redacted.log",redactedLog);
-   Write(z,"README-KO.txt","사용자가 직접 저장한 드라이버 진단 자료입니다. 자동 전송되지 않았습니다.\r\n포함: 앱/Windows 버전, PC 제조사/모델, 장치 분류/문제 코드, 현재 드라이버 버전/INF/공급자, 필터링한 하드웨어/호환 ID, 이번 실행 로그.\r\n제외: 장치 이름, 전체 장치 인스턴스 ID, PC/사용자 이름 필드, BIOS/디스크 일련번호, IP/MAC 목록, 드라이버 바이너리, Windows 이벤트 로그.\r\n자유 형식 로그는 자동 가림을 적용했지만 완전한 익명화를 보장하지 않습니다. 전달 전에 확인하세요.\r\n정보가 없는 항목은 비어 있거나 확인 불가일 수 있습니다.\r\n");
+   if(!String.IsNullOrEmpty(report.RegisteredModel)){var profile=new MiniPcProfile{Model=report.RegisteredModel,HardwareIds=ModelIds(report.Devices)};if(profile.HardwareIds.Length>0){profile.Validate();Write(z,"mini-pc-profile.json",Encoding.UTF8.GetString(PackageFeed.Write(profile)));}}if(redactedLog!=null)Write(z,"session-redacted.log",redactedLog);
+   Write(z,"README-KO.txt","사용자가 직접 저장한 드라이버 진단 자료입니다. 자동 전송되지 않았습니다.\r\n포함: 앱/Windows 버전, PC 제조사/모델, CPU 이름, 장치 분류/문제 코드, 현재 드라이버 버전/날짜/INF/공급자, 필터링한 하드웨어/호환 ID"+(redactedLog!=null?", 이번 실행 로그":"")+".\r\n제외: 장치 이름, 전체 장치 인스턴스 ID, PC/사용자 이름 필드, BIOS/디스크 일련번호, IP/MAC 목록, 드라이버 바이너리, Windows 이벤트 로그"+(redactedLog!=null?".\r\n자유 형식 로그는 자동 가림을 적용했지만 완전한 익명화를 보장하지 않습니다. 전달 전에 확인하세요":", 작업 기록")+".\r\n정보가 없는 항목은 비어 있거나 확인 불가일 수 있습니다.\r\n");
   }if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);}finally{if(File.Exists(temp))File.Delete(temp);}
  }
  // ---------- maintainer check data ----------
